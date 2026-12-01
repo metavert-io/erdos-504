@@ -1,6 +1,6 @@
 # Thirty-three points in the plane span an angle of at least 9π/11
 
-**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §8). Version 1.0, 2026-11-30.
+**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §8). Version 1.1, 2026-12-01 (v1.0, 2026-11-30; v1.1 adds the priority statement below).
 
 ## Summary
 
@@ -13,8 +13,8 @@ Szekeres (1960) found α(2^m) = (1 − 1/m)π; Sendov (1995) published a formula
 > 1/(2m+1).)
 
 Sendov's constructions (Lemma 4.3: two or three clusters of points) prove the upper bounds. The lower bounds rest on his Lemma 4.1, whose printed proof covers
-only configurations with at most three clusters (§1.2). This note proves the lower bound for the first open range
-of Sendov's formula, m = 5:
+only configurations with at most three clusters (§1.2). This note gives an independent proof of the lower bound
+for the first open range of Sendov's formula, m = 5:
 
 **Theorem 1 (written proof, no SAT solver).** Every set of 33 points in the plane has an angle of at least 17π/21.
 
@@ -22,16 +22,28 @@ of Sendov's formula, m = 5:
 
 **Corollary.** α(N) = 9π/11 for 33 ≤ N ≤ 40.
 
-The upper bound α(N) ≤ 9π/11 for N ≤ 40 is Sendov's three-cluster construction. For N = 39 and N = 40 the
-corollary was already known: Wang Keren (GitHub `Patr1ck2005`, repository `planar-angle-endpoints`, file
+The upper bound α(N) ≤ 9π/11 for N ≤ 40 is Sendov's three-cluster construction.
+
+**Priority (v1.1).** The corollary is not new. On 2026-11-30 at 15:28 UTC, before this note was public,
+`dynamicwebpaige` posted a Lean proof of the lower bound on the whole first band of Sendov's formula, for every m
+(more than 2^m points span an angle of at least (1 − 2/(2m+1))π), as pull request #159027 to the open-math-agents
+repository (file `proofs/Erdos504.erdos_504.variants.sendov.R1.H2.lean`, head `71b456e`; see References). It is not merged yet; we compiled it with that project's checker on 2026-12-01, and the Lean kernel
+accepts it with the axioms propext, Classical.choice and Quot.sound only. Together with the constructions merged
+there it gives α(N) = 9π/11 for 33 ≤ N ≤ 40 and the value on every later first band. Its method (a crossing graph
+of the curves t ↦ ⟨p, e^{it}⟩, an uncrossing lemma for closed walks and an integer potential) is different from ours.
+Our proof was found independently. We keep this note for its method: Theorem 1 is a written argument in Puckett's
+one-dimensional model, and the proof of Theorem 2 establishes (★_{11/2}) of §2, which is Puckett's one-dimensional
+statement (R) for n = 5 in his notation: stronger than the geometric bound, and not covered by the Lean proof.
+
+Before that pull request, for N = 39 and N = 40 the corollary was already known: Wang Keren (GitHub `Patr1ck2005`, repository `planar-angle-endpoints`, file
 `lean/enclosed/src/ThirtyNine.lean`, theorems `guaranteed_thirty_nine` and `alpha_thirty_nine`, and
 `FortyExact.lean`, 2026-11-21; these theorems are not mentioned in that repository's README, and we have not built
 them) proved α(39) = α(40) = 9π/11 in Lean, and `jerrylijize1224-star` (2026-11-26, `FortyExact.lean`) proved
-α(40) = 9π/11 in Lean. For 33 ≤ N ≤ 38 the values are new as far as we know. Earlier lower bounds there:
+α(40) = 9π/11 in Lean. Earlier lower bounds for 33 ≤ N ≤ 38:
 (2117/2645)π ≈ 0.8004π, proved in Lean by `jerrylijize1224-star`, and 13π/16 = 0.8125π, which follows from Noah
 Puckett's CP-SAT computations (largest family 32 on the grid (16, 3); not certified — his independent SAT check
 left one case open — and stated in his notes to cover π/λ ≤ 16/3). Theorem 1 gives 17π/21 ≈ 0.8095π by a written
-argument without a solver; Theorem 2 supersedes all of these.
+argument without a solver; Theorem 2, and the Lean proof above, supersede all of these.
 
 Status: not refereed (the checks described below are our own and AI reviews), not formalised in a proof assistant. Theorem 1 uses one finite combinatorial lemma checked by
 a 20-second exhaustive enumeration (§3.3). Theorem 2 rests in addition on 23 UNSAT certificates checked by the
@@ -62,8 +74,9 @@ counterexamples to the s.2 maxima. Wang Keren (`Patr1ck2005`) proved, in a limit
 with at most five centres satisfy Sendov's bound. We re-read pp. 28–41 of the paper and agree with the audit.
 
 Sendov's formula is still believed (no counterexample is known; extensive searches by `hruss-software` and by us
-reach the bound and never exceed it). What is missing is a proof of the lower bound for 2^m < N ≤ 2^(m+1),
-m ≥ 5, except for the cases cited above.
+reach the bound and never exceed it). What was missing is a proof of the lower bound for 2^m < N ≤ 2^(m+1),
+m ≥ 5, except for the cases cited above. The first band, 2^m < N ≤ 2^m + 2^(m−2), is now covered for every m by the
+Lean proof of pull request #159027.
 
 ## 2. The one-dimensional model (Puckett)
 
@@ -359,7 +372,8 @@ Theorem 1 needs only items 1–2 (without Lemma 4.1).
 ## 6. Context and what remains
 - α(41) = 5π/6 (the second band at m = 5: 41 points force an angle of 5π/6) is open; the 1-D model is not enough
   there (`hruss-software` found a local-model configuration beating the bound), so triangle conditions are needed.
-- m = 6 (65 points ⇒ 11π/13) would need the class-3 and class-5 bounds at m = 6; the method applies in principle.
+- m = 6 (65 points ⇒ 11π/13) and every later first band follow from the Lean proof of pull request #159027. In
+  Puckett's one-dimensional model our method would need the class-3 and class-5 bounds at m = 6, which are open there.
 - The extremal configurations we found numerically have rigid class profiles: 2·C(m, c) points of class c in the
   first band, and 2·C(m, c) + C(m − 1, c − 1) in the second (m = 3, …, 7). We have no proof.
 - Our class-3 bound (20) is sharp. Wang Keren's Lean proof for N = 39 uses the bound 26 for the middle class.
@@ -378,6 +392,9 @@ hashes, re-runs the case-split checks, the finite lemma and the soundness tests,
   2026-10-15), Theorems A and B and Lemma 0 (Attempt 4, 2026-10-20), Attempt 5, and the Lean formalisation of the
   reduction and of Theorems A and B (commits signed `NeptuneIO-10`, 2026-10-20/21). `ds-new`: the 1-D statement for n = 4, i.e. α(N) = 7π/9 for 17 ≤ N ≤ 20, in Lean
   (open PR #5, 2026-11-04).
+- **The first proof of this result.** `dynamicwebpaige` (open-math-agents pull request #159027, 2026-11-30): a Lean proof of
+  the first band of Sendov's formula for every m, using the constructions of `graydeveloper01`'s merged reduction.
+  `luizfneves404` pointed Puckett's repository to it (blumenthal-angles issue #6) and `cappuch` reported that it compiles.
 - **Other work on this problem.** `CollinYuanjieRen` (Justin Sun Prize PR #300, 2026-09-16); `jerrylijize1224-star`
   (α(N) for N ≤ 32 and α(40) in Lean; the interval for 33 ≤ N ≤ 39); Wang Keren (`Patr1ck2005`) (α(39) and α(40) in
   Lean; the five-centre result); `yooeonwoo` (Lean counterexamples to Lemma 4.1's s.2 maxima); Jackie Chen
@@ -400,6 +417,8 @@ hashes, re-runs the case-split checks, the finite lemma and the soundness tests,
 - Y. K. Tan, M. J. H. Heule, M. O. Myreen, *Verified propagation redundancy and compositional UNSAT checking in
   CakeML*, Int. J. Softw. Tools Technol. Transfer 25 (2023) 167–184 (`cake_lpr`).
 - github.com/NoahPuckett-IO/blumenthal-angles (commits 44059867 … 7a0c3ec3, 2026-10-14 to 2026-10-21; PR #5 open).
+- github.com/lefttosolve2/open-math-agents, pull request #159027 (`dynamicwebpaige`, head 71b456e, opened 2026-11-30;
+  not merged as of 2026-12-01), and the merged reduction `reductions/Erdos504.erdos_504.variants.sendov.R1.lean`.
 - github.com/jerrylijize1224-star/jsp404-lean-partial (commit 678f69d6, 2026-11-26).
 - github.com/Patr1ck2005/planar-angle-endpoints (commit 213c1b26, 2026-11-21; `lean/enclosed/src/ThirtyNine.lean`,
   `FortyExact.lean`, `FiveCenterPublic.lean`).

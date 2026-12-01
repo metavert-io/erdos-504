@@ -1,20 +1,32 @@
 # Erdős Problem #504: thirty-three points force an angle of 9π/11
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702171.svg)](https://doi.org/10.5281/zenodo.24702171)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702170.svg)](https://doi.org/10.5281/zenodo.24702170)
 
-**Claim.** Every set of 33 points in the plane contains three points x, z, y with ∠xzy ≥ 9π/11. Together with
+**Result.** Every set of 33 points in the plane contains three points x, z, y with ∠xzy ≥ 9π/11. Together with
 Sendov's construction this gives **α(N) = 9π/11 for 33 ≤ N ≤ 40**, where α(N) is the infimum of the largest angle
 over N-point planar sets. A written proof that needs no SAT solver gives the weaker bound 17π/21 for 33 points.
+**This is an independent proof of a result first proved by others; see Priority below.**
 
 This is the problem of Blumenthal, Erdős and Szekeres listed as [Erdős Problem #504](https://www.erdosproblems.com/504).
 Sendov (1995) published a formula for α(N) for every N ≥ 5, but the lower-bound half rests on his Lemma 4.1, whose
 printed proof stops after three clusters; the gap had been pointed out before us (see Credits). The range
-33 ≤ N ≤ 40 is the first one Sendov's argument leaves open. **N = 39 and N = 40 were already proved** (in Lean, by
-Wang Keren and, for N = 40, by `jerrylijize1224-star`); **33 ≤ N ≤ 38 is new** as far as we know (previous lower
-bounds: (2117/2645)π ≈ 0.8004π in Lean, and 13π/16 from Noah Puckett's uncertified CP-SAT grid computations).
+33 ≤ N ≤ 40 is the first one Sendov's argument leaves open.
 
-Status: a computer-assisted proof. It has **not** been refereed and has **not** been formalised in a proof
-assistant. The full argument is in [`note/erdos504-33points.md`](note/erdos504-33points.md).
+**Priority (added in v1.1).** The result is not new. On 2026-11-30 at 15:28 UTC, hours before this repository was
+made public, `dynamicwebpaige` opened [pull request #159027](https://github.com/lefttosolve2/open-math-agents/pull/159027) in the
+open-math-agents repository with a Lean proof of the lower bound on the whole first band of
+Sendov's formula, for every m: more than 2^m points always span an angle of at least (1 − 2/(2m+1))π. With the
+constructions already merged in that project, this gives α(N) = 9π/11 for 33 ≤ N ≤ 40, and the value on every later
+first band (for example 11π/13 for 65 ≤ N ≤ 80). The pull request is not merged yet; we compiled it with the
+project's checker on 2026-12-01, and the Lean kernel accepts it with the standard axioms only. Before it, N = 39 and
+N = 40 had been proved in Lean by Wang Keren and, for N = 40, by `jerrylijize1224-star`. Our proof was found
+independently and at about the same time, by a different method: Noah Puckett's one-dimensional model, a written
+bound of 17π/21, a finite reduction to 154 "skeletons", and SAT certificates for CNFs from two separately written
+encoders. It also proves Puckett's one-dimensional statement (R) for n = 5, which is stronger than the geometric
+bound and is not covered by the Lean proof. We keep this repository public for that method.
+
+Status: our proof is computer-assisted. It has **not** been refereed, and we have **not** formalised it in a proof
+assistant (the statement itself is proved in Lean by pull request #159027; see Priority). The full argument is in [`note/erdos504-33points.md`](note/erdos504-33points.md).
 
 ## The proof in six lines
 
@@ -99,6 +111,9 @@ regenerated with `reproduce.sh full` can be checked again with `CERTS=<folder> .
 - `CollinYuanjieRen` (Justin Sun Prize PR #300, the first public remark on the gap); `jerrylijize1224-star`
   (α(N) for N ≤ 32 and α(40) in Lean); Wang Keren (`Patr1ck2005`) (α(39) and α(40) in Lean); `yooeonwoo`, Jackie Chen
   (`Jackie1021`) (related Lean results).
+- `dynamicwebpaige` (open-math-agents pull request #159027, 2026-11-30, linked under Priority: a Lean proof of
+  the first band of Sendov's formula for every m, which includes this result); `luizfneves404`, who pointed
+  Puckett's repository to it (blumenthal-angles issue #6), and `cappuch`, who reported that it compiles.
 - AI models: Gemini (slicing, the cylinder embedding, the skeleton reduction), Codex (the 13 → 7 lemma), Claude
   (research lead, encodings, encoders, certification, the note). Codex and Gemini also reviewed the work blind.
 
@@ -107,4 +122,6 @@ This work was produced by an AI agent pipeline (Claude Code, with Codex and Gemi
 ## Licence and citation
 
 Code and data: MIT, © 2026 Metavert LLC (`LICENSE`). The note: CC BY 4.0, © 2026 Jon Radoff (`LICENSE-note.md`).
-Please cite v1.0.0 as doi:[10.5281/zenodo.24702171](https://doi.org/10.5281/zenodo.24702171) (all versions: [10.5281/zenodo.24702170](https://doi.org/10.5281/zenodo.24702170)); see `CITATION.cff`.
+Please cite doi:[10.5281/zenodo.24702170](https://doi.org/10.5281/zenodo.24702170), which covers all versions and resolves to the latest (v1.0.0 alone: [10.5281/zenodo.24702171](https://doi.org/10.5281/zenodo.24702171)); see `CITATION.cff`.
+Version 1.1.0 (2026-12-01) adds the priority statement and the credit to pull request #159027; the mathematics and
+the code are unchanged.
