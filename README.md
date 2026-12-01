@@ -1,0 +1,108 @@
+# Erdős Problem #504: thirty-three points force an angle of 9π/11
+
+**Claim.** Every set of 33 points in the plane contains three points x, z, y with ∠xzy ≥ 9π/11. Together with
+Sendov's construction this gives **α(N) = 9π/11 for 33 ≤ N ≤ 40**, where α(N) is the infimum of the largest angle
+over N-point planar sets. A written proof that needs no SAT solver gives the weaker bound 17π/21 for 33 points.
+
+This is the problem of Blumenthal, Erdős and Szekeres listed as [Erdős Problem #504](https://www.erdosproblems.com/504).
+Sendov (1995) published a formula for α(N) for every N ≥ 5, but the lower-bound half rests on his Lemma 4.1, whose
+printed proof stops after three clusters; the gap had been pointed out before us (see Credits). The range
+33 ≤ N ≤ 40 is the first one Sendov's argument leaves open. **N = 39 and N = 40 were already proved** (in Lean, by
+Wang Keren and, for N = 40, by `jerrylijize1224-star`); **33 ≤ N ≤ 38 is new** as far as we know (previous lower
+bounds: (2117/2645)π ≈ 0.8004π in Lean, and 13π/16 from Noah Puckett's uncertified CP-SAT grid computations).
+
+Status: a computer-assisted proof. It has **not** been refereed and has **not** been formalised in a proof
+assistant. The full argument is in [`note/erdos504-33points.md`](note/erdos504-33points.md).
+
+## The proof in six lines
+
+1. *Reduction* (Noah Puckett). If every angle of P is ≤ π − λ, the points of P give a family of odd ±1 functions on
+   a circle of length 2t, t = π/λ, with runs ≥ 1, pairwise opposite on some arc of length 1. For t < 11/2 the
+   functions have 1, 3 or 5 sign changes per half-turn ("classes").
+2. *Classes 1 and 5* (Puckett's Theorems A and B): at most 10 and at most 2 members. So it suffices to show that
+   class 3 has at most 20 members.
+3. *Slices* (Gemini, Codex): the class-3 members with a sign change in a window of length 1 embed in a cylinder of
+   circumference 8 + 2δ and height 2 + δ with ℓ₁-distances ≥ 2, so at most 12 of them (a 13 → 7 bitonic lemma,
+   checked by exhaustive enumeration). Averaging over windows gives 20 for t < 21/4: **every 33-point set has an
+   angle ≥ 17π/21**.
+4. *Skeletons.* For 21/4 ≤ t < 11/2, scaling by 11/t turns a 21-member class-3 family into 21 of 154 "skeletons"
+   with strict inequalities between fractional parts, at most 12 in each window and every cell used.
+5. *SAT.* Rotation symmetry and a cube split give 23 cases. Each is unsatisfiable, with an LRAT proof checked by
+   the verified checker `cake_lpr`, for CNFs from **two separately written encoders**.
+6. Hence class 3 has ≤ 20 members for all t < 11/2, every family has ≤ 32 members, and 33 points force 9π/11.
+
+## Trusted base
+
+To accept the 9π/11 theorem you need: the written lemmas (reduction, Theorems A and B — formalised in Lean in
+Puckett's repository —, the slicing and cylinder lemmas, the skeleton conditions, Lemma A); the exhaustive
+enumeration behind the 13 → 7 lemma (two programs agree); `cake_lpr` and its build; and that the CNFs say what the
+note says. For the last point, two encoders written separately (A during the research with python-sat; B
+afterwards from the specification only, no dependencies) produce CNFs that are **all** unsatisfiable and agree on
+every shared quantity, and a fresh-context AI referee (a Claude subagent) re-derived the chain geometry → 1-D model
+→ skeletons → CNF. That is strong corroboration, not a logical guarantee. The SAT solvers, `drat-trim`
+and `lrat-trim` are not trusted. The 17π/21 theorem needs only the written lemmas and the enumeration.
+
+## Reproducing
+
+Requirements: Python ≥ 3.10; [CaDiCaL](https://github.com/arminbiere/cadical) 3.1.0 (commit e4d9bd9);
+[lrat-trim](https://github.com/arminbiere/lrat-trim) (0.2.1-rc3, commit 4231949);
+[cake_lpr](https://github.com/tanyongkiam/cake_lpr) (commit 033aad5); optionally [python-sat](https://pypi.org/project/python-sat/) to regenerate encoder A's
+CNFs. Tested on macOS (Apple silicon) with Python 3.15.1.
+
+```
+CADICAL=/path/cadical LRAT_TRIM=/path/lrat-trim CAKE_LPR=/path/cake_lpr ./reproduce.sh quick
+./reproduce.sh full        # also solves and checks the 15 large pieces: about 5 CPU-hours in all
+```
+
+`quick` (a few minutes) runs the finite lemma three ways, regenerates all 23 CNFs from both encoders and compares
+their SHA-256 with [`expected/`](expected/), re-checks the case split independently, calibrates encoder B on
+known maxima, tests it for soundness against the exact definition of the model, and solves and checks the 8 small
+pieces with `cake_lpr`. `full` also solves the 15 large pieces (5–37 minutes each with CaDiCaL on one core of a shared machine, 4.4
+CPU-hours in all; LRAT proofs of 0.8–3.1 GB after trimming; `cake_lpr` ran with an 8 GB heap on every piece, and the script retries
+with 24 and 32 GB if the heap runs out). With
+`CERTS=<folder>` the script additionally checks every certificate in that folder; a missing certificate is an
+error. The script
+ends with `REPRODUCTION OK`. `cake_lpr` exits 0 even when it rejects a proof, so the script only accepts the exact
+line `s VERIFIED UNSAT`.
+
+**Certificates.** The CNFs of both encoders are in [`certificates/`](certificates/) (0.65 MB and 0.45 MB as xz
+tarballs; `reproduce.sh` also regenerates them and compares SHA-256). The LRAT proofs are too large for GitHub
+(encoder A: 21.2 GB after trimming); `reproduce.sh full` regenerates and checks them, and
+[`expected/`](expected/) lists, for every piece and both encoders, the solver and checker results with the SHA-256
+of each CNF and proof. A proof found again by a solver need not be byte-identical to ours; what is checked is
+that `cake_lpr` accepts a proof for each CNF with the expected hash. (A folder of proofs
+regenerated with `reproduce.sh full` can be checked again with `CERTS=<folder> ./reproduce.sh quick`.)
+
+## Layout
+
+| path | contents |
+|---|---|
+| `note/erdos504-33points.md` | the note: both theorems, all proofs, credits |
+| `code/finite_lemma/` | the 13 → 7 bitonic lemma: Codex's enumeration, a brute-force validation, an independent re-implementation |
+| `code/encoder_b/` | encoder B (`enc2.py`, no dependencies) and its soundness tests against the exact definition |
+| `code/encoder_a/` | encoder A (python-sat), its rotation-invariance checks and orbit 1's 818 recorded cycle cuts |
+| `code/checks/check_cases.py` | independent check of the case split |
+| `code/pieces.txt` | the 23 cases |
+| `certificates/` | the 46 CNFs (both encoders) as xz tarballs |
+| `expected/` | SHA-256 of all 46 CNFs; per-piece solver and checker results of both certification runs |
+| `reproduce.sh` | the reproduction script |
+
+## Credits
+
+- L. M. Blumenthal (the problem); G. Szekeres (1941) and P. Erdős and G. Szekeres (1960) (the dyadic case); Bl. Sendov
+  (1995; the formula and the constructions giving the upper bounds).
+- [NoahPuckett-IO/blumenthal-angles](https://github.com/NoahPuckett-IO/blumenthal-angles): `hruss-software` (PR #1:
+  the audit of Sendov's Lemma 4.1, s = 4 counterexamples, the Lean statement); **Noah Puckett** (the reduction to
+  the 1-D model, Theorems A and B, Lemma 0, their Lean formalisation; commits signed `NeptuneIO-10`); `ds-new` (PR #5).
+- `CollinYuanjieRen` (Justin Sun Prize PR #300, the first public remark on the gap); `jerrylijize1224-star`
+  (α(N) for N ≤ 32 and α(40) in Lean); Wang Keren (`Patr1ck2005`) (α(39) and α(40) in Lean); `yooeonwoo`, Jackie Chen
+  (`Jackie1021`) (related Lean results).
+- AI models: Gemini (slicing, the cylinder embedding, the skeleton reduction), Codex (the 13 → 7 lemma), Claude
+  (research lead, encodings, encoders, certification, the note). Codex and Gemini also reviewed the work blind.
+
+This work was produced by an AI agent pipeline (Claude Code, with Codex and Gemini) **directed by Jon Radoff**.
+
+## Licence and citation
+
+Code and data: MIT, © 2026 Metavert LLC (`LICENSE`). The note: CC BY 4.0, © 2026 Jon Radoff (`LICENSE-note.md`).
+Please cite using `CITATION.cff`; the Zenodo DOI will be added after the v1.0.0 release.

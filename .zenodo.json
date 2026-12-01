@@ -1,0 +1,21 @@
+{
+  "title": "Thirty-three points in the plane span an angle of at least 9π/11: Erdős Problem #504 (Sendov's minimax angle) for 33 ≤ N ≤ 40",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Radoff, Jon"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Erdős problems",
+    "Blumenthal's problem",
+    "minimax angle",
+    "Sendov",
+    "computer-assisted proof",
+    "SAT",
+    "verified LRAT checking"
+  ],
+  "description": "A computer-assisted proof that every set of 33 points in the plane contains three points forming an angle of at least 9π/11, so that α(N) = 9π/11 for 33 ≤ N ≤ 40 in Blumenthal's minimax-angle problem (Erdős Problem #504); the values for 33 ≤ N ≤ 38 were open (N = 39 and 40 had been proved in Lean by others). A written proof without SAT solving gives 17π/21. The lower bound in Sendov's 1995 formula rests on a lemma whose printed proof is incomplete; this repository proves the first open range. Includes the note (CC BY 4.0), two separately written CNF encoders, the case split, soundness tests and a reproduction script (MIT). The work was produced by an AI agent pipeline directed by Jon Radoff; see the README for details and credits, including the prior work of Noah Puckett and the contributors to blumenthal-angles on which the reduction rests.",
+  "notes": "The note is licensed CC BY 4.0 (c) 2026 Jon Radoff; code and data are MIT (c) 2026 Metavert LLC."
+}
