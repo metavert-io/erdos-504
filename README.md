@@ -108,7 +108,9 @@ regenerated with `reproduce.sh full` can be checked again with `CERTS=<folder> .
 - [NoahPuckett-IO/blumenthal-angles](https://github.com/NoahPuckett-IO/blumenthal-angles): `hruss-software` (PR #1:
   the audit of Sendov's Lemma 4.1, s = 4 counterexamples, the Lean statement); **Noah Puckett** (the reduction to
   the 1-D model, Theorems A and B, Lemma 0, their Lean formalisation; commits signed `NeptuneIO-10`); `ds-new` (PR #5).
-- `CollinYuanjieRen` (Justin Sun Prize PR #300, the first public remark on the gap); `jerrylijize1224-star`
+- `CollinYuanjieRen` (Justin Sun Prize PR #300, the first public remark on the gap); `DF-dan`
+  ([jsp-000404-sendov-audit](https://github.com/DF-dan/jsp-000404-sendov-audit), 2026-09-20 and 2026-09-27: an audit
+  of the gap in both 1995 expositions); `zilan520` (Justin Sun Prize PR #100, the direction model); `jerrylijize1224-star`
   (α(N) for N ≤ 32 and α(40) in Lean); Wang Keren (`Patr1ck2005`) (α(39) and α(40) in Lean); `yooeonwoo`, Jackie Chen
   (`Jackie1021`) (related Lean results).
 - `dynamicwebpaige` (open-math-agents pull request #159027, 2026-11-30, linked under Priority: a Lean proof of
@@ -123,5 +125,6 @@ This work was produced by an AI agent pipeline (Claude Code, with Codex and Gemi
 
 Code and data: MIT, © 2026 Metavert LLC (`LICENSE`). The note: CC BY 4.0, © 2026 Jon Radoff (`LICENSE-note.md`).
 Please cite doi:[10.5281/zenodo.24702170](https://doi.org/10.5281/zenodo.24702170), which covers all versions and resolves to the latest (v1.0.0 alone: [10.5281/zenodo.24702171](https://doi.org/10.5281/zenodo.24702171)); see `CITATION.cff`.
-Version 1.1.0 (2026-12-01) adds the priority statement and the credit to pull request #159027; the mathematics and
-the code are unchanged.
+Version 1.1.0 (2026-12-01) adds the priority statement and the credit to pull request #159027; version 1.1.1
+(2026-12-01) adds credits for earlier work on the gap (`DF-dan`, Justin Sun Prize PR #100). The mathematics and the
+code are unchanged.

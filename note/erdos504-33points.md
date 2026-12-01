@@ -1,6 +1,6 @@
 # Thirty-three points in the plane span an angle of at least 9π/11
 
-**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §8). Version 1.1, 2026-12-01 (v1.0, 2026-11-30; v1.1 adds the priority statement below).
+**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §8). Version 1.1.1, 2026-12-01 (v1.0, 2026-11-30; v1.1 adds the priority statement below; v1.1.1 adds credits to earlier work in §1.2 and §8).
 
 ## Summary
 
