@@ -66,10 +66,14 @@ an arbitrary N-point set is the case s = N, the missing step is the whole lower 
 c.2 is also false: for u = 15/2 (Sendov's parameter: angles ≤ (1 − 2/u)π, here m = 3) the four centres (−1, 0), (1, 0), (0, 1/2), (0, 0.51) give weight
 4 + 4 + 1 + 1 = 10 > 9 = 2^m + 2^(m−3) (the lemma's final bound, 10, survives).
 
-This was found before us. `CollinYuanjieRen` remarked on it in Justin Sun Prize PR #300 (2026-09-16).
+This was found before us. `CollinYuanjieRen` remarked on it in Justin Sun Prize PR #300 (2026-09-16), with a
+weight-10 profile at u = 15/2 (their t = 15/4). `DF-dan` (github.com/DF-dan/jsp-000404-sendov-audit) found the same
+gap in the Russian exposition (Fundam. Prikl. Mat. 1 (1995) 491–516, Lemma 4.12; 2026-09-20) and in Lemma 4.1
+of the Acta paper (2026-09-27), and certified a four-centre configuration of weight 10 at u = 15/2 in exact rational
+arithmetic.
 `hruss-software` gave a full audit (`docs/MATH-CHECK.md` in github.com/NoahPuckett-IO/blumenthal-angles, PR #1,
 2026-10-14), including two s = 4 counterexamples (the one above, and 20 > 18 at u = 9.99) and the observation that
-the Russian exposition (Fundam. Prikl. Mat. 1 (1995) 491–516, Lemma 4.12) has the same gap. `yooeonwoo` gave Lean
+the Russian exposition has the same gap. `yooeonwoo` gave Lean
 counterexamples to the s.2 maxima. Wang Keren (`Patr1ck2005`) proved, in a limiting model, that configurations
 with at most five centres satisfy Sendov's bound. We re-read pp. 28–41 of the paper and agree with the audit.
 
@@ -395,7 +399,11 @@ hashes, re-runs the case-split checks, the finite lemma and the soundness tests,
 - **The first proof of this result.** `dynamicwebpaige` (open-math-agents pull request #159027, 2026-11-30): a Lean proof of
   the first band of Sendov's formula for every m, using the constructions of `graydeveloper01`'s merged reduction.
   `luizfneves404` pointed Puckett's repository to it (blumenthal-angles issue #6) and `cappuch` reported that it compiles.
-- **Other work on this problem.** `CollinYuanjieRen` (Justin Sun Prize PR #300, 2026-09-16); `jerrylijize1224-star`
+- **Other work on this problem.** `CollinYuanjieRen` (Justin Sun Prize PR #300, 2026-09-16); `zilan520` (Justin Sun
+  Prize PR #100, 2026-09-16: a finite direction model derived from the geometry); `DF-dan`
+  (github.com/DF-dan/jsp-000404-sendov-audit, 2026-09-20 and 2026-09-27: an audit of the same gap in both
+  expositions, a four-centre counterexample to the s = 4 maximiser claim at u = 15/2 certified in exact arithmetic,
+  an exact audit of the PR #100 direction model and a Lean certificate for one branch of its N = 17 case); `jerrylijize1224-star`
   (α(N) for N ≤ 32 and α(40) in Lean; the interval for 33 ≤ N ≤ 39); Wang Keren (`Patr1ck2005`) (α(39) and α(40) in
   Lean; the five-centre result); `yooeonwoo` (Lean counterexamples to Lemma 4.1's s.2 maxima); Jackie Chen
   (`Jackie1021`) (Sendov's weighted inequality for four centres in a direction relaxation).
