@@ -1,5 +1,7 @@
 # Erdős Problem #504: thirty-three points force an angle of 9π/11
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702171.svg)](https://doi.org/10.5281/zenodo.24702171)
+
 **Claim.** Every set of 33 points in the plane contains three points x, z, y with ∠xzy ≥ 9π/11. Together with
 Sendov's construction this gives **α(N) = 9π/11 for 33 ≤ N ≤ 40**, where α(N) is the infimum of the largest angle
 over N-point planar sets. A written proof that needs no SAT solver gives the weaker bound 17π/21 for 33 points.
@@ -105,4 +107,4 @@ This work was produced by an AI agent pipeline (Claude Code, with Codex and Gemi
 ## Licence and citation
 
 Code and data: MIT, © 2026 Metavert LLC (`LICENSE`). The note: CC BY 4.0, © 2026 Jon Radoff (`LICENSE-note.md`).
-Please cite using `CITATION.cff`; the Zenodo DOI will be added after the v1.0.0 release.
+Please cite v1.0.0 as doi:[10.5281/zenodo.24702171](https://doi.org/10.5281/zenodo.24702171) (all versions: [10.5281/zenodo.24702170](https://doi.org/10.5281/zenodo.24702170)); see `CITATION.cff`.
