@@ -32,7 +32,8 @@ Let α(N) be the minimax angle as formal-conjectures defines it (`Erdos504.minim
 > α(N) = (1 − 2/(2n − 1))π if N ≤ 2^(n−1) + 2^(n−3), and α(N) = (1 − 1/n)π otherwise.
 
 With a theorem of `dynamicwebpaige`, the formula then holds for every 5 ≤ N ≤ 320; the first case not proved, as far
-as we know, is N = 321. The precise statement, the proof and the credits are in [`note/NOTE.md`](note/NOTE.md).
+as we know (on 2026-12-10), is N = 321. The precise statement, the proof and the credits are in
+[`note/NOTE.md`](note/NOTE.md).
 
 | N | α(N) | lower bound | how it is checked |
 |---|---|---|---|
@@ -46,36 +47,51 @@ the first-band one with a triangle-of-clusters construction of their own.
 
 ## What is new and what is not
 
-As far as we know, from the public record as it stood on 2026-12-08:
+As far as we know, from the public record as it stood on 2026-12-10 (re-checked for version 2.0.1; version 2.0.0 used
+the record of 2026-12-08). "Earlier" means published before version 2.0.0, which was released on 2026-12-10.
 
-- **New:** α(N) = 7π/8 for 161 ≤ N ≤ 166. No public source covered these six values at any level of rigour, alone or
-  combined with others. The nearest public results cover N ≥ 167: two results of Sean Hiseman (a computation of
-  2026-12-06 that bounds class 3 at n = 8 by 85, and written bounds of 2026-12-07 for each class) give this when they
-  are combined with `dynamicwebpaige`'s merged geometric step, although nobody had written the combination down. His
-  written bounds alone give N ≥ 169.
-- **First by level of checking:** for 81 ≤ N ≤ 88 and 161 ≤ N ≤ 176, where no Lean proof was public, the proofs here are
-  the first public proofs by SAT computation whose SAT steps are all checked by a verified proof checker. Before this
-  release the public evidence there was a SAT and backtracking computation by Sean Hiseman (81–88; in his words, "none
-  comes with an LRAT or Lean proof"; for 85–88 also an exhaustive search by `Ezio99`, again without certificates, and
-  Hiseman's unrefereed written bound), his unrefereed written bounds, alone (169–176) or combined with such a
-  computation (167–168), or nothing (161–166). So outside 161–166 these are not the first proofs: they re-prove, with
-  every SAT step checked, what computations without certificates had shown (81–88, and 167–168 with the written bounds),
-  and where an unrefereed written bound, which uses no SAT computation, was public (85–88 and 169–176), they add a proof
-  of another kind. This is also the first single proof of each whole second band, 81 ≤ N ≤ 128 and 161 ≤ N ≤ 256, in
-  which every SAT verdict is checked by a verified proof checker.
+- **New:** α(N) = 7π/8 for 161 ≤ N ≤ 166. No earlier public source covered these six values at any level of rigour,
+  alone or combined with others, and on 2026-12-10 no public source other than this repository did. The nearest
+  public results cover N ≥ 167: two results of Sean Hiseman (a computation of 2026-12-06 that bounds class 3 at n = 8
+  by 85, and written bounds of 2026-12-07 for each class, which Christopher Hamilton (`hamiltoneyeinc`) had already
+  proved in Lean on 2026-12-02, for the labellings of the geometric step) give this when they are combined with
+  `dynamicwebpaige`'s merged geometric step, although nobody had written the combination down. These bounds for each
+  class, with that step, give N ≥ 169.
+- **First by level of checking:** for 81 ≤ N ≤ 84 and 161 ≤ N ≤ 168, where no Lean proof was public when version 2.0.0
+  was released, nor on 2026-12-10, the proofs here are the first public proofs by SAT computation whose SAT steps are
+  all checked by a verified proof checker. Before version 2.0.0 the public evidence there was a SAT and backtracking
+  computation by Sean Hiseman (81–84; in his words, "none comes with an LRAT or Lean proof"; Christopher Hamilton had
+  reported the maximum 80 at n = 7 on 2026-12-02, from exploratory runs that he did not publish), such a computation
+  combined with the bounds for each class (167–168), or nothing (161–166). So outside 161–166 these are not the first
+  proofs: they re-prove, with every SAT step checked, what computations without LRAT or Lean proofs had shown. Version
+  2.0.0 made this claim for 85–88 and 169–176 too; that was out of date at its release, since a Lean proof by
+  Christopher Hamilton (below) already covered them. This is also the first single proof of each whole second band,
+  81 ≤ N ≤ 128 and 161 ≤ N ≤ 256, in which every SAT verdict is checked by a verified proof checker.
 - **Not new:** the rest of the theorem was proved first by others, or followed from their published results: every
   first band, by `dynamicwebpaige`; the upper bounds, which are Szekeres's and Sendov's (in Lean by `graydeveloper01`);
-  the second bands up to N = 64, by several authors; 81–128, first in full by Sean Hiseman (2026-12-06), whose README
-  describes his method as "grade-by-grade SAT with core-guided refinement (grading by Ezio99), independently
-  re-verified"; 167–168, by combining his results as above; and 169–256, by his written bound of 2026-12-07 with the
-  merged geometric step (from N = 169) and by Lean bounds of `Ezio99` (from 177) and of `dynamicwebpaige` (from 193).
+  the second bands up to N = 64, by several authors; 81–128, first proved in full by Sean Hiseman (2026-12-06), whose
+  README describes his method as "grade-by-grade SAT with core-guided refinement (grading by Ezio99), independently
+  re-verified"; 167–168, by combining his results as above; and 169–256, by the bounds for each class (in Lean by
+  Christopher Hamilton, 2026-12-02; in writing, with their sum, by Sean Hiseman, 2026-12-07) with the merged geometric
+  step (from N = 169), by Lean bounds of `Ezio99` (from 177) and of `dynamicwebpaige` (from 193), and by Hamilton's
+  Lean proof of 2026-12-09 (from 169).
+- **Christopher Hamilton's Lean proof of 2026-12-09** (in his repository; run by its author, we have not built it):
+  α(N) = (1 − 1/n)π for every n ≥ 3 and every N ≤ 2^n above the sum of the bounds for each class that he had proved
+  on 2026-12-02. The same file proves in Lean that this sum, which equals Sean Hiseman's written bound (84 at n = 7 and
+  168 at n = 8), bounds the number of points, and that 3N < 2^(n+1). It covers 85 ≤ N ≤ 128 and 169 ≤ N ≤ 256, but
+  not 81–84 or 161–168.
 - **The class profile:** our earlier note on 33 ≤ N ≤ 40 (2026-12-01) recorded the class sizes
-  2C(m, c) + C(m − 1, c − 1) of the largest configurations we had found, and `Ezio99` posed them as a bound on each
-  class for labellings with the triangle condition (2026-12-04). Our certificates prove these bounds for every m from
-  3 to 7 (a short argument gives m = 2), for every family with a realisation. The bound fails for families that are
-  only pairwise compatible.
+  2C(m, c) + C(m − 1, c − 1) of the largest configurations we had found. On 2026-12-02 Christopher Hamilton recorded
+  that the largest classes in his exploratory SAT/CP-SAT runs, which he did not publish, matched these numbers in all
+  11 cases he tested. `Ezio99`, who had computed the largest classes for m ≤ 5, posed them as a bound on each class
+  for labellings with the triangle condition (2026-12-04). Sean Hiseman then proved by computation (SAT and
+  backtracking, without LRAT or Lean proofs) the bounds 50 and 17 for classes 3 and 5 at m = 6 and 85 for class 3 at
+  m = 7 (2026-12-06). Our certificates prove these bounds for every m from 3 to 7 (a short argument gives m = 2), for
+  every family with a realisation; the one bound for a class here that was not public before is 57 for class 5 at
+  m = 7. As `Ezio99` noted, the bound fails without the triangle condition: it fails for families that are only
+  pairwise compatible.
 
-We claim no priority over anything published before this release. Details: note §6.
+We claim no priority over any result that others published first. Details: note §6.
 
 ## How sure we are
 
@@ -91,12 +107,15 @@ We claim no priority over anything published before this release. Details: note 
   corroboration, not a guarantee.
 - The written steps (from the geometry to the finite statement, and from the certificates back to it) were checked by
   AI referees only: earlier write-ups by referees from OpenAI Codex and Google Gemini, except where note §5 says
-  otherwise, and the text published here, before release, in two rounds, each by Google Gemini and a fresh Claude
-  session. The fixes made after the second round were checked again by both; the changes made after that check (most of
-  them asked for by it), among them the text on the third timestamp, were checked once more by Google Gemini and a fresh
-  Claude session. The few edits made after that last check, most of them asked for by it, were not reviewed again. The
-  referee reports are not published, so this is our account, not evidence you can check; the written steps are short and
-  given in full in the note. No human has refereed any of this.
+  otherwise, and the text published here, before the release of version 2.0.0, in two rounds, each by Google Gemini
+  and a fresh Claude session. The fixes made after the second round were checked again by both; the changes made after
+  that check (most of them asked for by it), among them the text on the third timestamp, were checked once more by
+  Google Gemini and a fresh Claude session. The few edits made after that last check, most of them asked for by it,
+  were not reviewed again. The changes of version 2.0.1 (below), which leave the written steps as they were, were
+  checked before its release only by two fresh Claude sessions, one for the facts and one for the credits; the fixes
+  made after that check were not reviewed again. The referee reports are not published, so this is our account, not
+  evidence you can check; the written steps are short and given in full in the note. No human has refereed any of
+  this.
 - The geometric step, the first band and the upper bounds are by others, machine-checked in Lean and merged in a public
   repository.
 - Nothing in this release is formalised in a proof assistant.
@@ -180,11 +199,14 @@ The three OpenTimestamps proof files are in [`timestamps/`](timestamps/); the ma
 ## Credits
 
 This release builds on others' work: chiefly `dynamicwebpaige` (the first band, the labelling model and the geometric
-step), `graydeveloper01` (the upper bounds in Lean), Sean Hiseman (L(11) = 40 and L(13) = 80, which settled the second
-bands for n = 6 and 7 first in public, and the first general bound of the form (4/3)·2^(n−1)), `Ezio99` (the
-bound N ≤ 11·2^(n−4) in Lean, and the per-class bound), `ToshiDad` (the statement of the problem in
-formal-conjectures), and the earlier work on the gap in Sendov's proof by `CollinYuanjieRen`, `DF-dan`,
-`hruss-software`, Noah Puckett and others. The full list, with links, is in note §10.
+step), `graydeveloper01` (the upper bounds in Lean), Sean Hiseman (L(11) = 40 and L(13) = 80, which first proved the
+second bands for n = 6 and 7 in public, his computations of bounds for classes 3 and 5, and the first published proof
+of a general bound of the form (4/3)·2^(n−1)), Christopher Hamilton (`hamiltoneyeinc`; in Lean, the bounds for each
+class that this bound sums, and the second band above their sum; and exploratory computations of the largest
+labellings and their class profile, reported on 2026-12-02), `Ezio99` (the bound N ≤ 11·2^(n−4) in Lean, and the
+class profile posed as a bound on each class), `ToshiDad` (the statement of the problem in formal-conjectures), and
+the earlier work on the gap in Sendov's proof by `CollinYuanjieRen`, `DF-dan`, `hruss-software`, Noah Puckett and
+others. The full list, with links, is in note §10.
 
 ## How this was made
 
@@ -195,6 +217,32 @@ the constructions behind R2 and R3 in [`STOPS.md`](STOPS.md) and parts of the re
 idea behind the doubling route in STOPS.md came from Qualia, an AI research agent made by Quadrillion Labs; the
 version published here was re-derived and checked on our side. No human refereed any of it. Errors are ours; please
 report them as issues.
+
+## Changes in 2.0.1
+
+Version 2.0.1 changes no result, certificate, encoder or dataset.
+- "What is new and what is not" (above and in note §6), the credits (note §10) and the citation metadata now follow a
+  re-check of the public record on 2026-12-10. A Lean proof by Christopher Hamilton, published on 2026-12-09, before
+  version 2.0.0, covers 85–88 and 169–176, so the claim to be first by level of checking is now made only for 81–84
+  and 161–168. His Lean proof of the bounds for each class (2026-12-02) is credited beside Sean Hiseman's written
+  version of them, and so are the exploratory computations reported in his research notes of that day (the largest
+  labellings for n = 5, 6 and 7, and their class profile). Hiseman's results are now called the first published
+  proofs of L(11) = 40 and L(13) = 80 and of a size bound of the form (4/3)·2^(n−1), since Hamilton had reported those
+  maxima and stated a bound of that form earlier, without proof. `kokspudding`'s reduction is cited with its merged
+  pull request, `absane`'s open pull request for its second step is credited, and so is `jerrylijize1224-star`'s
+  α(38). The new range, 161 ≤ N ≤ 166, and the first case not proved, N = 321, are unchanged.
+- Note §7 and §8: the first case not proved is dated, and §8 adds that others' results already give α(N) = 8π/9 for
+  339 ≤ N ≤ 512, so that at n = 9 only 321 ≤ N ≤ 338 is open, as far as we know. Note §2, §5 and §11 and "How sure
+  we are" say which text was reviewed before which version.
+- `reproduce.sh`: the five minor points that version 2.0.0's final check left for later are fixed: its header states
+  the rule for relative work-folder paths, and an empty WORKDIR counts as none given; SHARD=01/k counts as shard 1; a
+  relative TMPDIR gives an absolute work folder; an exported CDPATH no longer changes where `cd` goes; and the SHA-256
+  check of route X's eight families also runs without python-sat. The first four could at worst make a run stop or
+  fail; the last left one input file unchecked in runs without python-sat. The guard tests pass, and a fresh
+  `./reproduce.sh quick` and a run without python-sat each ended with `REPRODUCTION OK`.
+- REPRODUCE.md credits the upper bounds to the constructions of Szekeres and Sendov, `data/README.md` says that only
+  part of the second band of every n ≥ 9 is open, as the note does, and `n33/README.md` says that the top level has
+  held Sendov's formula since version 2.0.0. The Zenodo description states both licences.
 
 ## Licence and citation
 
@@ -211,7 +259,7 @@ its versions and resolves to the latest:
   year         = {2026},
   howpublished = {\url{https://github.com/metavert-io/erdos-504}},
   doi          = {10.5281/zenodo.24702170},
-  note         = {Version 2.0.0}
+  note         = {Version 2.0.1}
 }
 ```
 
