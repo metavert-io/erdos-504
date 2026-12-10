@@ -80,9 +80,10 @@ The links below are listed in the order of the proof. "Merged in Lean" means: pr
 into the open-math-agents repository ([lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents))
 after that project's automated check reported that the Lean kernel accepted the proof using only the axioms propext,
 Classical.choice and Quot.sound. No link has been refereed by a human. Where a link says that AI referees accepted an
-argument, they accepted an earlier write-up of it; the text printed here was written for this release, and was
-reviewed before release by AI referees (§11). No referee report is published, so these statements are our record of
-the checks, not evidence a reader can verify; the written steps are given in full in §3 and Appendix A.
+argument, they accepted an earlier write-up of it; the text printed here was written for version 2.0.0, and was
+reviewed before that release by AI referees (§11); version 2.0.1 does not change the written steps. No referee report
+is published, so these statements are our record of the checks, not evidence a reader can verify; the written steps
+are given in full in §3 and Appendix A.
 
 - **(a) The definition.** α(N) is formal-conjectures' `Erdos504.minimaxAngle` (the file was last changed on
   2026-10-29). Theorem 1 is the case 3 ≤ n ≤ 8 of its statement `erdos_504.variants.sendov`.
@@ -475,8 +476,8 @@ To rerun the certificates, see [`REPRODUCE.md`](../REPRODUCE.md) and [`reproduce
 ## 5. The trust base
 
 To accept Theorem 1 on the second bands one must accept the items below. The referee acceptances cited here and in §4
-were given to earlier write-ups of the same arguments; the text printed here was written for this release. No referee
-report is published (§2).
+were given to earlier write-ups of the same arguments; the text printed here was written for version 2.0.0 (§2). No
+referee report is published (§2).
 
 1. the Lean proofs by others merged in the open-math-agents repository: the geometric step (Lemma 1), the first band,
    and the upper bounds, as checked by that project's automated kernel check;
@@ -525,11 +526,12 @@ the record of 2026-12-08). "Earlier" means published before version 2.0.0, which
 - **First by level of checking:** for 81 ≤ N ≤ 84 and 161 ≤ N ≤ 168, where no Lean proof was public when version 2.0.0
   was released, nor on 2026-12-10, the proofs here are the first public proofs by SAT computation whose SAT steps are
   all checked by a verified proof checker. Before version 2.0.0 the public evidence there was a SAT and backtracking
-  computation by Sean Hiseman, without published proof certificates (81–84; in his words, "none comes with an LRAT or
-  Lean proof"), such a computation combined with the bounds for each class (167–168; see n = 8 below), or nothing
-  (161–166). So outside 161–166 these are not the first proofs: they re-prove, with every SAT step checked, what
-  computations without certificates had shown. Version 2.0.0 made this claim for 85–88 and 169–176 too, from the record
-  of 2026-12-08; that was out of date at its release, since Christopher Hamilton's Lean proof of 2026-12-09 (below)
+  computation by Sean Hiseman (81–84; in his words, "none comes with an LRAT or Lean proof"; Christopher Hamilton had
+  reported the maximum 80 at n = 7 on 2026-12-02, from exploratory runs that he did not publish, see n = 7 below),
+  such a computation combined with the bounds for each class (167–168; see n = 8 below), or nothing (161–166). So
+  outside 161–166 these are not the first proofs: they re-prove, with every SAT step checked, what computations
+  without LRAT or Lean proofs had shown. Version 2.0.0 made this claim for 85–88 and 169–176 too, from the record of
+  2026-12-08; that was out of date at its release, since Christopher Hamilton's Lean proof of 2026-12-09 (below)
   already covered them. Also, the second bands of n = 7 (81–128) and n = 8 (161–256) are each proved here, as a whole,
   for the first time with every SAT verdict checked by a verified proof checker.
 - **Not new:**
@@ -539,19 +541,26 @@ the record of 2026-12-08). "Earlier" means published before version 2.0.0, which
     N = 2^n − 1 and 2^n: Erdős and Szekeres (1960);
   - the second bands for n ≤ 5 (N ≤ 32): earlier public results include Lean proofs by `jerrylijize1224-star` (every
     N ≤ 32); §10 lists other earlier small cases;
-  - the second band for n = 6 (41–64): first in public by Sean Hiseman's L(11) = 40 (2026-12-03), with N ≥ 49 also
-    covered by `dynamicwebpaige`'s general bound N ≤ 6·2^(n−3), merged the same day; `dynamicwebpaige`'s open pull
-    request #187698 also proves it in Lean, and so does Christopher Hamilton's Lean proof of the formula for every
-    N ≤ 64 (2026-12-09, below);
-  - the second band for n = 7 (81–128): first in public by Sean Hiseman's L(13) = 80 (2026-12-06). His README describes
-    the method as "grade-by-grade SAT with core-guided refinement (grading by Ezio99), independently re-verified"; his
-    paper says that "Every finite verdict below is an exhaustive SAT or backtracking check; none comes with an LRAT or
-    Lean proof"; and in a note on the discussion board of the open step (2026-12-06) he writes that "All finite
-    verdicts are SAT/backtracking/LP checks, not LRAT or Lean proofs". For N ≥ 89 there is also `Ezio99`'s Lean bound
-    N ≤ 11·2^(n−4), and for N ≥ 97 `dynamicwebpaige`'s merged one. For N ≥ 85 the public record also had `Ezio99`'s
-    exhaustive computation that at most 84 maximal valid sets at m = 6 are pairwise compatible (2026-12-04), which
-    bounds every labelling at n = 7 by 84, Hiseman's general written bound (2026-12-07; below), which at m = 6 gives
-    L(13) ≤ 84, and, from 2026-12-09, Christopher Hamilton's Lean proof (below);
+  - the second band for n = 6 (41–64): first proved in public by Sean Hiseman's L(11) = 40 (2026-12-03), with N ≥ 49
+    also covered by `dynamicwebpaige`'s general bound N ≤ 6·2^(n−3), merged the same day. The day before, Christopher
+    Hamilton had reported the maximum 40 from exploratory runs that he did not publish, and his Lean bounds for each
+    class (2026-12-02, below) add up to 41 at n = 6, so that with the reduction in his own development they already
+    implied N ≥ 42, although nobody wrote the sum down before 2026-12-07 (Hiseman, below). `dynamicwebpaige`'s open
+    pull request #187698 also proves the band in Lean, and so does Christopher Hamilton's Lean proof of the formula for
+    every N ≤ 64 (2026-12-09, below);
+  - the second band for n = 7 (81–128): first proved in public by Sean Hiseman's L(13) = 80 (2026-12-06), after
+    Christopher Hamilton had reported the maximum 80 on 2026-12-02, from exploratory runs that he did not publish
+    (below). Hiseman's README describes the method as "grade-by-grade SAT with core-guided refinement (grading by
+    Ezio99), independently re-verified"; his paper says that "Every finite verdict below is an exhaustive SAT or
+    backtracking check; none comes with an LRAT or Lean proof"; and in a note on the discussion board of the open step
+    (2026-12-06) he writes that "All finite verdicts are SAT/backtracking/LP checks, not LRAT or Lean proofs". For
+    N ≥ 89 there is also `Ezio99`'s Lean bound N ≤ 11·2^(n−4), and for N ≥ 97 `dynamicwebpaige`'s merged one. For
+    N ≥ 85 the public record also had Christopher Hamilton's Lean bounds for each class (2026-12-02, below), which add
+    up to 84 at n = 7, so that with the reduction in his own development they already implied N ≥ 85, although nobody
+    wrote the sum down before 2026-12-07; `Ezio99`'s exhaustive computation that at most 84 maximal valid sets at
+    m = 6 are pairwise compatible (2026-12-04), which bounds every labelling at n = 7 by 84; Hiseman's general written
+    bound (2026-12-07; below), which at m = 6 gives L(13) ≤ 84; and, from 2026-12-09, Christopher Hamilton's Lean
+    proof (below);
   - the second band for n = 8 above 166. Hiseman's general written bound (2026-12-07), evaluated at m = 7, gives
     L(15) ≤ 168; with `dynamicwebpaige`'s merged geometric step this covers N ≥ 169 (his own stated corollary gives
     N ≥ 171). His argument bounds each grade separately, at m = 7 by 15, 87, 63 and 3 for the grades 1, 3, 5 and 7;
@@ -560,18 +569,24 @@ the record of 2026-12-08). "Earlier" means published before version 2.0.0, which
     L(15) ≤ 15 + 85 + 63 + 3 = 166. So the public record already implied N ≥ 167, although nobody had written this
     down. Hamilton's Lean proof of 2026-12-09 covers N ≥ 169, `Ezio99`'s Lean bound N ≥ 177, and `dynamicwebpaige`'s
     merged bound N ≥ 193.
-- **Christopher Hamilton's Lean results.** In his repository erdos504-lean (Lean 4; run by its author, we have not
-  built it), Christopher Hamilton (`hamiltoneyeinc`) proved:
-  - on 2026-12-02 (version 0.1.0), for the labellings of the geometric step, the bound
+- **Christopher Hamilton's results.** In his repository erdos504-lean (Lean 4; run by its author, we have not built
+  it), Christopher Hamilton (`hamiltoneyeinc`):
+  - proved on 2026-12-02 (version 0.1.0), for the labellings of the geometric step, the bound
     ((2n − 1) − f)·|V_f| ≤ 2(2n − 1)·C(n − 1, f) on the number |V_f| of points of class f: the bound for each class
     that Sean Hiseman's general written bound sums, five days before Hiseman stated it;
-  - on 2026-12-09 (version 0.2.0, before our version 2.0.0): the sum of these bounds over the classes, each rounded
-    down, as a bound on N, which is Hiseman's general written bound (84 at n = 7 and 168 at n = 8), and
+  - stated in the same version, in a file header but without a proof there, the bound N ≤ 2^(n+1)/3 for these
+    labellings for n ≥ 4, and reported in its research notes, from exploratory SAT/CP-SAT runs that it does not
+    include and that are not machine-checked, exact maxima of 20, 40 and 80 points at n = 5, 6 and 7, and largest
+    classes matching 2C(n − 1, f) + C(n − 2, f − 1) in all 11 pairs (n, f) he tested;
+  - proved on 2026-12-09 (version 0.2.0, before our version 2.0.0): the sum of these bounds over the classes, each
+    rounded down, as a bound on N, which equals Hiseman's general written bound (84 at n = 7 and 168 at n = 8), and
     3N < 2^(n+1); with them, α(N) = (1 − 1/n)π for every n ≥ 3 and every N ≤ 2^n above that sum, which covers
     85 ≤ N ≤ 128 and 169 ≤ N ≤ 256 but not 81–84 or 161–168; and the formula for every N ≤ 64.
 - **The class profile.** Our earlier note on 33 ≤ N ≤ 40 recorded the numbers 2C(m, c) + C(m − 1, c − 1) as the class
   profile of the largest second-band configurations we had found (erdos-504-n33, version 1.0.0, 2026-12-01, §6: "We
-  have no proof"). `Ezio99` computed the largest classes for labellings with the triangle condition for m ≤ 5 and
+  have no proof"). On 2026-12-02 Christopher Hamilton reported, from exploratory runs (above), that the largest classes
+  he found matched 2C(n − 1, f) + C(n − 2, f − 1), which is this profile with m = n − 1 and c = f, in all 11 pairs
+  (n, f) he tested. `Ezio99` computed the largest classes for labellings with the triangle condition for m ≤ 5 and
   conjectured these numbers as an upper bound for every class (2026-12-04), noting that the bound fails without the
   triangle condition. Sean Hiseman's addendum uses this grading, crediting him, and proves by computation the bounds 50
   and 17 for classes 3 and 5 at m = 6, which give L(13) = 80, and 85 for class 3 at m = 7 (2026-12-06). Theorem 6
@@ -581,8 +596,9 @@ the record of 2026-12-08). "Earlier" means published before version 2.0.0, which
   families that are only pairwise compatible (§4.1).
 - **General bounds.** We claim no general bound. The best public bounds below 2^n for every n are others':
   `dynamicwebpaige`'s N ≤ 6·2^(n−3) (merged in Lean), `Ezio99`'s N ≤ 11·2^(n−4) (Lean, in his repository) and Sean
-  Hiseman's written L(2m + 1) < (4/3)·2^m (2026-12-07), which Christopher Hamilton proved in Lean on 2026-12-09,
-  together with the sum it comes from (above).
+  Hiseman's written L(2m + 1) < (4/3)·2^m (2026-12-07), the first published proof of a bound of this form. On
+  2026-12-02 Christopher Hamilton had stated such a bound, N ≤ 2^(n+1)/3, without a proof; he proved it in Lean, as
+  3N < 2^(n+1), on 2026-12-09, with the sum of his bounds for each class (above).
 - **Independent work.** The records of our first certifications were completed by 2026-12-01 and are covered by that
   day's timestamp (§9): for D(6), those of the per-class route (route A); for D(7), route A's classes 1 and 7 and route
   B's class-5 cubes. Route B's class-3 records are covered only through a hash prefix. A reader can check the date of
@@ -609,15 +625,16 @@ the record of 2026-12-08). "Earlier" means published before version 2.0.0, which
 - That the encoders or the written steps are correct beyond the checks described in §5. No human has refereed this
   work.
 - The class caps for families that are only pairwise compatible: they are false there.
-- Priority over any result published before this release.
+- Priority over any result that others published first.
 
 ## 8. The open part
 
 D(m) is open for every m ≥ 8. By Proposition 5, proving it for all m ≥ 8 would settle the rest of Erdős Problem #504;
 the converse is not known. The next case, D(8), would give α(N) = 8π/9 for 321 ≤ N ≤ 512; it is not proved. Others'
-results already give this value for 339 ≤ N ≤ 512: Sean Hiseman's general written bound, which Christopher Hamilton
-proved in Lean (2026-12-09; §6), is 338 at n = 9 (our evaluation). So, as far as we know (2026-12-10), 321 ≤ N ≤ 338
-is open.
+results already give this value for 339 ≤ N ≤ 512: at n = 9 the sum of the bounds for each class is 338 (our
+evaluation), and above it the value follows from Sean Hiseman's general written bound with the merged geometric step,
+and in Lean from Christopher Hamilton's theorem of 2026-12-09 (§6). So, as far as we know (2026-12-10),
+321 ≤ N ≤ 338 is open.
 
 [`STOPS.md`](../STOPS.md) is the companion chapter "Where the general proof stops", for anyone who wants to try the
 open part. It sets out barriers to whole families of arguments, statements that looked useful and are false,
@@ -736,14 +753,16 @@ Dates are those of the public record, in UTC.
   [erdos504-sendov-substitution](https://github.com/SeanHiseman/erdos504-sendov-substitution) (2026-12-03, with an
   addendum of 2026-12-06) and the notes in
   [SeanHiseman/open-math-agents](https://github.com/SeanHiseman/open-math-agents/tree/main/research/sendov-h1):
-  - the first to settle the second band in public for n = 6 and n = 7: L(11) = 40 and L(13) = 80, which give
-    α(N) = 5π/6 for 41 ≤ N ≤ 48 and α(N) = 6π/7 for 81 ≤ N ≤ 96. With earlier work by others he concluded that
-    "Sendov's formula holds for every N ≤ 128";
+  - the first published proofs for the second band for n = 6 and n = 7: L(11) = 40 and L(13) = 80 (maxima that
+    Christopher Hamilton had reported from exploratory runs on 2026-12-02, below), which give α(N) = 5π/6 for
+    41 ≤ N ≤ 48 and α(N) = 6π/7 for 81 ≤ N ≤ 96. With earlier work by others he concluded that "Sendov's formula
+    holds for every N ≤ 128";
   - the exact substitution capacity; the weighted inequality for configurations with at most seven centres and with
     at most seven odd arcs; at most 85 points of grade 3 at m = 7 (his K = 15);
-  - the first public size bound of the form (4/3)·2^m,
-    L(2m + 1) ≤ Σ_{k odd} ⌊2(2m + 1)/(2m + 1 − k)·C(m, k)⌋ < (4/3)·2^m, proved grade by grade (2026-12-07; the bound
-    for each grade had been proved in Lean by Christopher Hamilton on 2026-12-02, see below);
+  - the first published proof of a size bound of the form (4/3)·2^m,
+    L(2m + 1) ≤ Σ_{k odd} ⌊2(2m + 1)/(2m + 1 − k)·C(m, k)⌋ < (4/3)·2^m, proved grade by grade (2026-12-07; on
+    2026-12-02 Christopher Hamilton had stated a bound of this form without a proof, and had proved the bound for each
+    grade in Lean, see below);
   - the Half Lemma route, L(K) ≤ 2·L(K − 2), which is open.
 - `Ezio99` ([sendov-second-band](https://github.com/Ezio99/sendov-second-band), 2026-12-04): the bound
   N ≤ 11·2^(n−4) in Lean; the apex inequality
@@ -752,15 +771,19 @@ Dates are those of the public record, in UTC.
   family of 84); the largest classes for labellings with the triangle condition for m ≤ 5; and the per-class bound
   2C(m, c) + C(m − 1, c − 1), which he posed for labellings with the triangle condition, noting that it fails without
   it.
-- Christopher Hamilton (`hamiltoneyeinc`), in Lean, in [erdos504-lean](https://github.com/hamiltoneyeinc/erdos504-lean)
-  (run by its author; we have not built it):
-  - the bound ((2n − 1) − f)·|V_f| ≤ 2(2n − 1)·C(n − 1, f) on the number of points of class f, for the labellings of
-    the geometric step (`flipLayer_stride_bound`, version 0.1.0, 2026-12-02): the bound for each grade that Sean
-    Hiseman's size bound sums, five days before Hiseman's written version;
-  - in version 0.2.0 ([tag v0.2.0](https://github.com/hamiltoneyeinc/erdos504-lean/tree/v0.2.0), 2026-12-09): Hiseman's
-    size bound, as the sum of those bounds, and 3N < 2^(n+1); α(N) = (1 − 1/n)π above that sum for every n ≥ 3
-    (`sendov_band_two_of_uniform_stride`), hence for 85 ≤ N ≤ 128 and 169 ≤ N ≤ 256; and the formula for every
-    N ≤ 64.
+- Christopher Hamilton (`hamiltoneyeinc`), in [erdos504-lean](https://github.com/hamiltoneyeinc/erdos504-lean) (its
+  Lean proofs run by its author; we have not built it):
+  - in Lean, the bound ((2n − 1) − f)·|V_f| ≤ 2(2n − 1)·C(n − 1, f) on the number of points of class f, for the
+    labellings of the geometric step (`flipLayer_stride_bound`, version 0.1.0, 2026-12-02): the bound for each grade
+    that Sean Hiseman's size bound sums, five days before Hiseman's written version;
+  - in the same version, without proofs there: the bound N ≤ 2^(n+1)/3 for these labellings for n ≥ 4, stated in a
+    file header; and, in its research notes, from exploratory SAT/CP-SAT runs not included and not machine-checked,
+    exact maxima of 20, 40 and 80 points at n = 5, 6 and 7, and largest classes matching
+    2C(n − 1, f) + C(n − 2, f − 1) in all 11 pairs (n, f) tested (the class profile of §6);
+  - in Lean, in version 0.2.0 ([tag v0.2.0](https://github.com/hamiltoneyeinc/erdos504-lean/tree/v0.2.0),
+    2026-12-09): the sum of those bounds as a bound on the number of points (it equals Hiseman's size bound), and
+    3N < 2^(n+1); α(N) = (1 − 1/n)π above that sum for every n ≥ 3 (`sendov_band_two_of_uniform_stride`), hence for
+    85 ≤ N ≤ 128 and 169 ≤ N ≤ 256; and the formula for every N ≤ 64.
 - `charlesbreeze`: a reduction that proves n = 4, 5 and the boundary-edge case for every n ≥ 6
   ([open-math-agents PR #201083](https://github.com/lefttosolve2/open-math-agents/pull/201083), 2026-12-05).
 - `kokspudding`: a reduction of the open step to Hiseman's weighted inequality on prime configurations and the
@@ -800,8 +823,10 @@ again by both; the changes made after that check (most of them asked for by it),
 timestamp (§6, §9), were checked once more by Google Gemini and by a fresh Claude session. Their findings were fixed or
 are stated in the text as limits of the release, except a few that we judged mistaken and a few minor ones in the
 reproduction script, which version 2.0.1 fixes. The few edits made after that last check, most of them asked for by
-it, were not reviewed again, and neither were the changes of version 2.0.1 (the README lists them). The
-first round's Claude referee also wrote its own encoder for the m = 7 cubes, which is included as route E. No human
+it, were not reviewed again. The changes of version 2.0.1, which the README lists and which leave the written steps
+as they were, were checked before its release only by two fresh Claude sessions, one for the facts and one for the
+credits; the fixes made after that check were not reviewed again. The first round's Claude referee also wrote its own
+encoder for the m = 7 cubes, which is included as route E. No human
 refereed the work. §5 says exactly what was checked and how: a verified checker for the SAT proofs, separately written
 second encoders for every m from 3 to 7 (at m = 7 for classes 3 and 5, written after the first by a referee who had read
 it; classes 1 and 7 there are checked by exhaustive searches instead), and AI referees for the written steps. Errors are
@@ -835,9 +860,12 @@ note is licensed CC BY 4.0 ([`LICENSE-note.md`](../LICENSE-note.md)); the code a
   https://github.com/SeanHiseman/erdos504-sendov-substitution.
 - S. Hiseman, research notes on the second band, among them the size bound of 2026-12-07,
   https://github.com/SeanHiseman/open-math-agents/tree/main/research/sendov-h1.
-- C. Hamilton, *erdos504-lean: Partial Pure-Kernel Lean 4 Formalization toward Erdős Problem #504*, version 0.1.0
-  (2026-12-02), doi:[10.5281/zenodo.24760131](https://doi.org/10.5281/zenodo.24760131), and version 0.2.0
-  (2026-12-09), https://github.com/hamiltoneyeinc/erdos504-lean/tree/v0.2.0.
+- C. Hamilton, erdos504-lean, https://github.com/hamiltoneyeinc/erdos504-lean: version 0.1.0 (2026-12-02),
+  *erdos504-lean: Pure-Kernel Lean 4 Formalization of Erdős Problem #504 (Classical Theorems, Sendov Band 1 & Band 2
+  Upper Half, and Planar/Transversal Reductions)*,
+  doi:[10.5281/zenodo.24760131](https://doi.org/10.5281/zenodo.24760131); version 0.2.0 (2026-12-09), titled in its
+  CITATION.cff *erdos504-lean: Partial Pure-Kernel Lean 4 Formalization toward Erdős Problem #504*,
+  https://github.com/hamiltoneyeinc/erdos504-lean/tree/v0.2.0.
 - J. Radoff, *Thirty-three points in the plane span an angle of at least 9π/11* (erdos-504-n33, version 1.0.0,
   2026-12-01), doi:[10.5281/zenodo.24702171](https://doi.org/10.5281/zenodo.24702171).
 
