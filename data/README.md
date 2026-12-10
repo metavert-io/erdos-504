@@ -3,9 +3,9 @@
 Five sets of finite objects from this work: the largest labellings we know for m = 4, 5, 6, a "zoo" of
 counterexamples to candidate statements, a large test set of valid labellings (the "gauntlet"), four families at
 m = 10 that refute a candidate statement, and families that break proposed per-pair local rules. They are
-offered as test data: anyone working on D(m) for m ≥ 8 (which would settle the part of Erdős Problem #504 that is
-still open, the second band of every n ≥ 9, from N = 321) can run a candidate statement against them before trying to
-prove it.
+offered as test data: anyone working on D(m) for m ≥ 8 (which would settle what is still open in Erdős Problem #504:
+Sendov's lower bound on part of the second band of every n ≥ 9, starting at N = 321) can run a candidate statement
+against them before trying to prove it.
 
 Everything is plain JSON and TSV. [`check_data.py`](check_data.py) re-checks, with the Python standard library only,
 the properties that each section below says it re-checks; the others rest on checks recorded when the data were made,

@@ -10,8 +10,8 @@ The rest of "Sendov's formula for 5 ≤ N ≤ 256" is not checked by this code:
   `dynamicwebpaige`, merged in open-math-agents
   ([#174901](https://github.com/lefttosolve2/open-math-agents/pull/174901),
   [#174897](https://github.com/lefttosolve2/open-math-agents/pull/174897));
-- the upper bounds (Sendov's constructions): Lean by `graydeveloper01`, merged in open-math-agents
-  ([#4746](https://github.com/lefttosolve2/open-math-agents/pull/4746));
+- the upper bounds (from the constructions of Szekeres and Sendov): Lean by `graydeveloper01`, merged in
+  open-math-agents ([#4746](https://github.com/lefttosolve2/open-math-agents/pull/4746));
 - the written steps of the note (§3), among them the bridge from a labelling to a family of maximal valid sets with
   a linear realisation (Lemma 3, the projection lemma) and the passage from a linear to a cyclic realisation
   (Lemma 4).
