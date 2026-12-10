@@ -1,13 +1,15 @@
 # Erdős Problem #504: thirty-three points force an angle of 9π/11
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702170.svg)](https://doi.org/10.5281/zenodo.24702170)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24717443.svg)](https://doi.org/10.5281/zenodo.24717443)
 
 > **Part of [erdos-504](../README.md).** The top level of the repository holds Sendov's formula for 5 ≤ N ≤ 256
 > (version 2.0.0). This folder holds the 33-point proof as it was published in versions 1.0.0 to 1.1.1, when the
-> repository was named `erdos-504-n33`; version 2.0.0 moved it here and changed only this README (this paragraph and
-> the licence and citation section). Its last stand-alone version is the tag
-> [`v1.1.1`](https://github.com/metavert-io/erdos-504/tree/v1.1.1), where its old links still work. Paths below are
-> relative to this folder: run `./reproduce.sh` here, or `n33/reproduce.sh` from the top level.
+> repository was named `erdos-504-n33`; version 2.0.0 moved it here and changed only this README (the DOI badge, this
+> paragraph and the licence and citation section). Its last stand-alone version is the tag
+> [`v1.1.1`](https://github.com/metavert-io/erdos-504/tree/v1.1.1), where its old links still work. The rest of this
+> folder describes others' work as it stood on 2026-12-01; since then, pull request #159027's file has been merged,
+> through pull request #174897 on 2026-12-03 (see [`../note/NOTE.md`](../note/NOTE.md)). Paths below are relative to
+> this folder: run `./reproduce.sh` here, or `n33/reproduce.sh` from the top level.
 
 **Result.** Every set of 33 points in the plane contains three points x, z, y with ∠xzy ≥ 9π/11. Together with
 Sendov's construction this gives **α(N) = 9π/11 for 33 ≤ N ≤ 40**, where α(N) is the infimum of the largest angle
