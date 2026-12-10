@@ -6,6 +6,21 @@ printed proof covers only configurations of at most three clusters, as others po
 proves Sendov's formula for every N from 5 to 256, with computer proofs checked by a formally verified checker,
 together with results by others. It also maps where a proof for all N gets stuck.
 
+## Two parts
+
+This repository, `erdos-504`, holds two pieces of our work on the problem:
+
+- **Sendov's formula for 5 ≤ N ≤ 256**, new in version 2.0.0: the top level of the repository, described on this
+  page.
+- **Thirty-three points force an angle of 9π/11**, in [`n33/`](n33/): our earlier proof that α(N) = 9π/11 for
+  33 ≤ N ≤ 40, with its own note, code, certificates and reproduction script. It takes another route (Noah
+  Puckett's one-dimensional model, 154 "skeletons" and SAT certificates for CNFs from two encoders), and its written
+  part alone gives the weaker bound 17π/21, with no SAT solver. The range 33–40 is one of the first bands below, so
+  the result is not new: it was first proved in Lean by others, for the whole first band by `dynamicwebpaige` (see
+  [`n33/README.md`](n33/README.md)). This proof was versions 1.0.0 to 1.1.1 of the repository, then named
+  `erdos-504-n33`; version 2.0.0 moved it into `n33/` and changed only its README. Its last stand-alone version is
+  the tag [`v1.1.1`](https://github.com/metavert-io/erdos-504/tree/v1.1.1), where its old links still work.
+
 ## The result
 
 Let α(N) be the minimax angle as formal-conjectures defines it (`Erdos504.minimaxAngle`): the supremum of all
@@ -131,6 +146,7 @@ accepts a proof for each CNF with the expected hash.
 | [`witnesses/`](witnesses/), [`checkers/`](checkers/) | the counterexamples of STOPS.md and their checkers |
 | [`data/`](data/) | datasets |
 | [`timestamps/`](timestamps/) | the OpenTimestamps proof files of the three commitments below |
+| [`n33/`](n33/) | the 33-point proof (versions 1.0.0 to 1.1.1): its note, code, certificates and reproduction script |
 
 ## Timestamps
 
@@ -177,8 +193,10 @@ report them as issues.
 
 ## Licence and citation
 
-Code and data: MIT, © 2026 Metavert LLC ([`LICENSE`](LICENSE)). The notes: CC BY 4.0, © 2026 Jon Radoff
-([`LICENSE-note.md`](LICENSE-note.md)). Please cite this repository (see [`CITATION.cff`](CITATION.cff)):
+Code and data: MIT, © 2026 Metavert LLC ([`LICENSE`](LICENSE)). The notes (`note/`, `n33/note/` and `STOPS.md`):
+CC BY 4.0, © 2026 Jon Radoff ([`LICENSE-note.md`](LICENSE-note.md)). Please cite this repository (see
+[`CITATION.cff`](CITATION.cff)); doi:[10.5281/zenodo.24702170](https://doi.org/10.5281/zenodo.24702170) covers all
+its versions and resolves to the latest:
 
 ```bibtex
 @misc{radoff2026sendov256,
@@ -186,7 +204,10 @@ Code and data: MIT, © 2026 Metavert LLC ([`LICENSE`](LICENSE)). The notes: CC B
   title        = {Sendov's minimax-angle formula for $5 \le N \le 256$ ({Erd\H{o}s} Problem \#504):
                   second-band certificates, reductions, and where the general proof stops},
   year         = {2026},
-  howpublished = {\url{https://github.com/metavert-io/erdos-504-sendov-256}},
-  note         = {Version 1.0.0}
+  howpublished = {\url{https://github.com/metavert-io/erdos-504}},
+  doi          = {10.5281/zenodo.24702170},
+  note         = {Version 2.0.0}
 }
 ```
+
+To cite the 33-point proof alone, see [`n33/README.md`](n33/README.md).

@@ -5,12 +5,23 @@ type: software
 authors:
   - family-names: Radoff
     given-names: Jon
-version: 1.0.0
+version: 2.0.0
 date-released: 2026-12-10
 license:
   - MIT
   - CC-BY-4.0
-repository-code: "https://github.com/metavert-io/erdos-504-sendov-256"
+repository-code: "https://github.com/metavert-io/erdos-504"
+doi: 10.5281/zenodo.24702170
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24717443
+    description: "Version 1.1.1: the 33-point proof alone (now in n33/), as erdos-504-n33"
+  - type: doi
+    value: 10.5281/zenodo.24714847
+    description: "Version 1.1.0: the 33-point proof alone, as erdos-504-n33"
+  - type: doi
+    value: 10.5281/zenodo.24702171
+    description: "Version 1.0.0: the 33-point proof alone, as erdos-504-n33"
 keywords:
   - Erdős problems
   - Blumenthal's problem
@@ -34,4 +45,6 @@ abstract: >-
   others, merged in Lean in the open-math-agents repository. The release also maps where the general proof stops:
   D(m) is open for m ≥ 8, and the reduction to it runs one way only. The written steps were checked by AI referees
   only; nothing has been refereed by a human. Produced by an AI agent pipeline (Claude Code, with Codex and Gemini)
-  under the direction of Jon Radoff.
+  under the direction of Jon Radoff. This is version 2.0.0 of the repository erdos-504; its versions 1.0.0 to 1.1.1
+  (then named erdos-504-n33) hold an earlier, independent proof that α(N) = 9π/11 for 33 ≤ N ≤ 40, by another
+  method, now in the folder n33/.

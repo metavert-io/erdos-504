@@ -1,6 +1,6 @@
 # Sendov's minimax-angle formula for 5 ≤ N ≤ 256 (Erdős Problem #504)
 
-**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §11). Version 1.0.0, December 2026.
+**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §11). Version 2.0.0, December 2026.
 
 ## Summary
 
