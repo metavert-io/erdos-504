@@ -1,6 +1,6 @@
 # Sendov's minimax-angle formula for 5 ≤ N ≤ 256 (Erdős Problem #504)
 
-**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §11). Version 2.0.0, December 2026.
+**Jon Radoff** (results produced by an AI agent pipeline under his direction; see §11). Version 2.0.1, December 2026.
 
 ## Summary
 
@@ -794,12 +794,13 @@ takes responsibility for it.
   (section 5.2), and the insertion idea noted in its section 6. The versions published here were re-derived and
   checked on our side.
 
-Before release, this note, the code and the data were reviewed by AI referees in fresh sessions, in two rounds, each
-by Google Gemini and by a fresh Claude session. The fixes made after the second round were checked again by both; the
-changes made after that check (most of them asked for by it), among them the text on the third timestamp (§6, §9), were
-checked once more by Google Gemini and by a fresh Claude session. Their findings were fixed or are stated in the text as
-limits of this release, except a few that we judged mistaken and a few minor ones in the reproduction script, left for a
-later version. The few edits made after that last check, most of them asked for by it, were not reviewed again. The
+Before the release of version 2.0.0, this note, the code and the data were reviewed by AI referees in fresh sessions,
+in two rounds, each by Google Gemini and by a fresh Claude session. The fixes made after the second round were checked
+again by both; the changes made after that check (most of them asked for by it), among them the text on the third
+timestamp (§6, §9), were checked once more by Google Gemini and by a fresh Claude session. Their findings were fixed or
+are stated in the text as limits of the release, except a few that we judged mistaken and a few minor ones in the
+reproduction script, which version 2.0.1 fixes. The few edits made after that last check, most of them asked for by
+it, were not reviewed again, and neither were the changes of version 2.0.1 (the README lists them). The
 first round's Claude referee also wrote its own encoder for the m = 7 cubes, which is included as route E. No human
 refereed the work. §5 says exactly what was checked and how: a verified checker for the SAT proofs, separately written
 second encoders for every m from 3 to 7 (at m = 7 for classes 3 and 5, written after the first by a referee who had read

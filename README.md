@@ -104,12 +104,13 @@ We claim no priority over any result that others published first. Details: note 
   corroboration, not a guarantee.
 - The written steps (from the geometry to the finite statement, and from the certificates back to it) were checked by
   AI referees only: earlier write-ups by referees from OpenAI Codex and Google Gemini, except where note §5 says
-  otherwise, and the text published here, before release, in two rounds, each by Google Gemini and a fresh Claude
-  session. The fixes made after the second round were checked again by both; the changes made after that check (most of
-  them asked for by it), among them the text on the third timestamp, were checked once more by Google Gemini and a fresh
-  Claude session. The few edits made after that last check, most of them asked for by it, were not reviewed again. The
-  referee reports are not published, so this is our account, not evidence you can check; the written steps are short and
-  given in full in the note. No human has refereed any of this.
+  otherwise, and the text published here, before the release of version 2.0.0, in two rounds, each by Google Gemini
+  and a fresh Claude session. The fixes made after the second round were checked again by both; the changes made after
+  that check (most of them asked for by it), among them the text on the third timestamp, were checked once more by
+  Google Gemini and a fresh Claude session. The few edits made after that last check, most of them asked for by it,
+  were not reviewed again, and neither were the changes of version 2.0.1 (below). The referee reports are not
+  published, so this is our account, not evidence you can check; the written steps are short and given in full in the
+  note. No human has refereed any of this.
 - The geometric step, the first band and the upper bounds are by others, machine-checked in Lean and merged in a public
   repository.
 - Nothing in this release is formalised in a proof assistant.
@@ -211,6 +212,24 @@ idea behind the doubling route in STOPS.md came from Qualia, an AI research agen
 version published here was re-derived and checked on our side. No human refereed any of it. Errors are ours; please
 report them as issues.
 
+## Changes in 2.0.1
+
+Version 2.0.1 changes no result, certificate, encoder or dataset.
+- "What is new and what is not" (above and in note §6), the credits (note §10) and the citation metadata now follow a
+  full re-check of the public record on 2026-12-10. A Lean proof by Christopher Hamilton, published on 2026-12-09,
+  before version 2.0.0, covers 85–88 and 169–176, so the claim to be first by level of checking is now made only for
+  81–84 and 161–168. His Lean proof of the bounds for each class (2026-12-02) is credited beside Sean Hiseman's written
+  version of them, `kokspudding`'s reduction is cited with its merged pull request, and `jerrylijize1224-star`'s α(38)
+  is credited. The new range, 161 ≤ N ≤ 166, and the first case not proved, N = 321, are unchanged.
+- `reproduce.sh`: the five minor points that version 2.0.0's final check left for later are fixed. Its header states
+  the rule for relative work-folder paths; an empty WORKDIR counts as none given; SHARD=01/k counts as shard 1; the
+  SHA-256 check of route X's eight families also runs without python-sat; a relative TMPDIR gives an absolute work
+  folder; an exported CDPATH no longer changes where `cd` goes. Four of these could at worst make a run stop or fail;
+  the fifth left one input file unchecked in runs without python-sat. The guard tests pass, and a fresh
+  `./reproduce.sh quick` and a run without python-sat each ended with `REPRODUCTION OK`.
+- REPRODUCE.md credits the upper bounds to the constructions of Szekeres and Sendov, and `data/README.md` says that only
+  part of the second band of every n ≥ 9 is open, as the note does. The Zenodo description states both licences.
+
 ## Licence and citation
 
 Code and data: MIT, © 2026 Metavert LLC ([`LICENSE`](LICENSE)). The notes (`note/`, `n33/note/` and `STOPS.md`):
@@ -226,7 +245,7 @@ its versions and resolves to the latest:
   year         = {2026},
   howpublished = {\url{https://github.com/metavert-io/erdos-504}},
   doi          = {10.5281/zenodo.24702170},
-  note         = {Version 2.0.0}
+  note         = {Version 2.0.1}
 }
 ```
 
