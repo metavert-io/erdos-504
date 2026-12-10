@@ -38,11 +38,11 @@ abstract: >-
   accepted by the formally verified checker cake_lpr. For 3 ≤ m ≤ 6 the CNF files come from two independently written
   encoders; for m = 7 the two large classes are
   encoded by two separately written encoders, both included (the second written later, by a referee of the release
-  who had read the first), and the two small ones are also checked by exhaustive search. Of these ranges
-  only N = 161–166 was not covered by earlier public results, alone or combined; for 81 ≤ N ≤ 88 and 161 ≤ N ≤ 176,
-  where no Lean proof was public, these are the first public proofs by SAT computation whose SAT steps are all checked
-  by a verified proof checker. On 85–88 and 169–176 an unrefereed written proof of another kind was already public.
-  The first band and the geometric step (dynamicwebpaige) and the upper bounds (graydeveloper01) are proofs by
+  who had read the first), and the two small ones are also checked by exhaustive search. As far as we know, from the
+  public record as it stood on 2026-12-10, of these ranges only N = 161–166 was not covered by earlier public results,
+  alone or combined; for 81 ≤ N ≤ 84 and 161 ≤ N ≤ 168, where no Lean proof was public when version 2.0.0 was
+  released, these are the first public proofs by SAT computation whose SAT steps are all checked by a verified proof
+  checker. The first band and the geometric step (dynamicwebpaige) and the upper bounds (graydeveloper01) are proofs by
   others, merged in Lean in the open-math-agents repository. The release also maps where the general proof stops:
   D(m) is open for m ≥ 8, and the reduction to it runs one way only. The written steps were checked by AI referees
   only; nothing has been refereed by a human. Produced by an AI agent pipeline (Claude Code, with Codex and Gemini)
