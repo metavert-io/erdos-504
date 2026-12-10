@@ -2,6 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702170.svg)](https://doi.org/10.5281/zenodo.24702170)
 
+> **Part of [erdos-504](../README.md).** The top level of the repository holds Sendov's formula for 5 ≤ N ≤ 256
+> (version 2.0.0). This folder holds the 33-point proof as it was published in versions 1.0.0 to 1.1.1, when the
+> repository was named `erdos-504-n33`; version 2.0.0 moved it here and changed only this README (this paragraph and
+> the licence and citation section). Its last stand-alone version is the tag
+> [`v1.1.1`](https://github.com/metavert-io/erdos-504/tree/v1.1.1), where its old links still work. Paths below are
+> relative to this folder: run `./reproduce.sh` here, or `n33/reproduce.sh` from the top level.
+
 **Result.** Every set of 33 points in the plane contains three points x, z, y with ∠xzy ≥ 9π/11. Together with
 Sendov's construction this gives **α(N) = 9π/11 for 33 ≤ N ≤ 40**, where α(N) is the infimum of the largest angle
 over N-point planar sets. A written proof that needs no SAT solver gives the weaker bound 17π/21 for 33 points.
@@ -123,8 +130,30 @@ This work was produced by an AI agent pipeline (Claude Code, with Codex and Gemi
 
 ## Licence and citation
 
-Code and data: MIT, © 2026 Metavert LLC (`LICENSE`). The note: CC BY 4.0, © 2026 Jon Radoff (`LICENSE-note.md`).
-Please cite doi:[10.5281/zenodo.24702170](https://doi.org/10.5281/zenodo.24702170), which covers all versions and resolves to the latest (v1.0.0 alone: [10.5281/zenodo.24702171](https://doi.org/10.5281/zenodo.24702171)); see `CITATION.cff`.
+Code and data: MIT, © 2026 Metavert LLC ([`LICENSE`](../LICENSE)). The note: CC BY 4.0, © 2026 Jon Radoff
+([`LICENSE-note.md`](../LICENSE-note.md)).
+
+To cite the 33-point proof, please cite version 1.1.1, its last stand-alone version:
+doi:[10.5281/zenodo.24717443](https://doi.org/10.5281/zenodo.24717443) (v1.0.0:
+[10.5281/zenodo.24702171](https://doi.org/10.5281/zenodo.24702171); v1.1.0:
+[10.5281/zenodo.24714847](https://doi.org/10.5281/zenodo.24714847)).
+doi:[10.5281/zenodo.24702170](https://doi.org/10.5281/zenodo.24702170) covers all versions of the repository, 2.0.0
+included, and resolves to the latest; the repository's citation file is the top-level
+[`CITATION.cff`](../CITATION.cff).
+
+```bibtex
+@misc{radoff2026n33,
+  author       = {Radoff, Jon},
+  title        = {Thirty-three points in the plane span an angle of at least $9\pi/11$: {Erd\H{o}s} Problem \#504
+                  ({Sendov}'s minimax angle) for $33 \le N \le 40$},
+  year         = {2026},
+  howpublished = {\url{https://github.com/metavert-io/erdos-504/tree/v1.1.1}},
+  doi          = {10.5281/zenodo.24717443},
+  note         = {Version 1.1.1}
+}
+```
+
 Version 1.1.0 (2026-12-01) adds the priority statement and the credit to pull request #159027; version 1.1.1
 (2026-12-01) adds credits for earlier work on the gap (`DF-dan`, Justin Sun Prize PR #100). The mathematics and the
-code are unchanged.
+code are unchanged. Version 2.0.0 moved this proof into `n33/`, unchanged apart from this README, and added Sendov's
+formula for 5 ≤ N ≤ 256 at the top level.
