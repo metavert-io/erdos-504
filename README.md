@@ -16,7 +16,7 @@ This repository, `erdos-504`, holds two pieces of our work on the problem:
   33 ≤ N ≤ 40, with its own note, code, certificates and reproduction script. It takes another route (Noah
   Puckett's one-dimensional model, 154 "skeletons" and SAT certificates for CNFs from two encoders), and its written
   part alone gives the weaker bound 17π/21, with no SAT solver. The range 33–40 is one of the first bands below, so
-  the result is not new: it was first proved in Lean by others, for the whole first band by `dynamicwebpaige` (see
+  the result is not new: it was first proved in Lean by others, for every first band, by `dynamicwebpaige` (see
   [`n33/README.md`](n33/README.md)). This proof was versions 1.0.0 to 1.1.1 of the repository, then named
   `erdos-504-n33`; version 2.0.0 moved it into `n33/` and changed only its README. Its last stand-alone version is
   the tag [`v1.1.1`](https://github.com/metavert-io/erdos-504/tree/v1.1.1), where its old links still work.
