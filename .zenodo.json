@@ -22,20 +22,17 @@
     {
       "identifier": "10.5281/zenodo.24717443",
       "relation": "isNewVersionOf",
-      "resource_type": "software",
-      "scheme": "doi"
+      "resource_type": "software"
     },
     {
       "identifier": "10.5281/zenodo.24714847",
       "relation": "isNewVersionOf",
-      "resource_type": "software",
-      "scheme": "doi"
+      "resource_type": "software"
     },
     {
       "identifier": "10.5281/zenodo.24702171",
       "relation": "isNewVersionOf",
-      "resource_type": "software",
-      "scheme": "doi"
+      "resource_type": "software"
     }
   ],
   "notes": "The notes (note/, n33/note/ and STOPS.md) are licensed CC BY 4.0 (c) 2026 Jon Radoff; code and data are MIT (c) 2026 Metavert LLC."
