@@ -1,0 +1,1328 @@
+{
+ "source_sha256": "7c6aa517c1eef7c2a01faa8a6302504d8f86500267e21ea4419a9cb9609ba7e6",
+ "claimed": {
+  "m": 10,
+  "window": [
+   5,
+   0
+  ],
+  "lb": [
+   0,
+   0
+  ],
+  "size": true,
+  "A_free": true
+ },
+ "m": 10,
+ "M": 21,
+ "L": 42,
+ "count": {
+  "members": 277,
+  "distinct": 277,
+  "cap3": 276,
+  "is_cap_plus_1": true
+ },
+ "validity": {
+  "all_valid_class3": true,
+  "bad": []
+ },
+ "compatibility": {
+  "pairs": 38226,
+  "incompatible": 0,
+  "examples": []
+ },
+ "A_free": {
+  "per_k": {
+   "4": {
+    "|A_k|": 5,
+    "padded_families_per_level": [
+     1,
+     3,
+     6,
+     10,
+     15,
+     21,
+     28
+    ],
+    "padded_families_at_m": 28,
+    "images_checked": 2352,
+    "all_padded_members_valid": true,
+    "hits": 0,
+    "hit_examples": []
+   },
+   "5": {
+    "|A_k|": 8,
+    "padded_families_per_level": [
+     1,
+     3,
+     6,
+     10,
+     15,
+     21
+    ],
+    "padded_families_at_m": 21,
+    "images_checked": 1764,
+    "all_padded_members_valid": true,
+    "hits": 0,
+    "hit_examples": []
+   },
+   "6": {
+    "|A_k|": 11,
+    "padded_families_per_level": [
+     1,
+     3,
+     6,
+     10,
+     15
+    ],
+    "padded_families_at_m": 15,
+    "images_checked": 1260,
+    "all_padded_members_valid": true,
+    "hits": 0,
+    "hit_examples": []
+   },
+   "7": {
+    "|A_k|": 14,
+    "padded_families_per_level": [
+     1,
+     3,
+     6,
+     10
+    ],
+    "padded_families_at_m": 10,
+    "images_checked": 840,
+    "all_padded_members_valid": true,
+    "hits": 0,
+    "hit_examples": []
+   },
+   "8": {
+    "|A_k|": 17,
+    "padded_families_per_level": [
+     1,
+     3,
+     6
+    ],
+    "padded_families_at_m": 6,
+    "images_checked": 504,
+    "all_padded_members_valid": true,
+    "hits": 0,
+    "hit_examples": []
+   },
+   "9": {
+    "|A_k|": 20,
+    "padded_families_per_level": [
+     1,
+     3
+    ],
+    "padded_families_at_m": 3,
+    "images_checked": 252,
+    "all_padded_members_valid": true,
+    "hits": 0,
+    "hit_examples": []
+   },
+   "10": {
+    "|A_k|": 23,
+    "padded_families_per_level": [
+     1
+    ],
+    "padded_families_at_m": 1,
+    "images_checked": 84,
+    "all_padded_members_valid": true,
+    "hits": 0,
+    "hit_examples": []
+   }
+  },
+  "A_free": true
+ },
+ "TB": {
+  "gac_result_line": "RES 0 1 -1 EMPTY 127817 1287 1 218",
+  "gac_seconds": 0.0,
+  "needed_events": 52,
+  "replay": {
+   "ok": true,
+   "message": "final pair (1, 218) empty"
+  },
+  "chain": [
+   {
+    "triangle": [
+     0,
+     3,
+     167
+    ],
+    "pair": [
+     0,
+     167
+    ],
+    "restricted_to": [
+     1,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "triangle": [
+     0,
+     8,
+     12
+    ],
+    "pair": [
+     0,
+     8
+    ],
+    "restricted_to": [
+     7,
+     8,
+     9,
+     24
+    ]
+   },
+   {
+    "triangle": [
+     0,
+     8,
+     162
+    ],
+    "pair": [
+     0,
+     162
+    ],
+    "restricted_to": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     24
+    ]
+   },
+   {
+    "triangle": [
+     0,
+     162,
+     167
+    ],
+    "pair": [
+     0,
+     162
+    ],
+    "restricted_to": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "triangle": [
+     0,
+     162,
+     175
+    ],
+    "pair": [
+     0,
+     175
+    ],
+    "restricted_to": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     24
+    ]
+   },
+   {
+    "triangle": [
+     0,
+     1,
+     175
+    ],
+    "pair": [
+     1,
+     175
+    ],
+    "restricted_to": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     19,
+     179
+    ],
+    "pair": [
+     1,
+     179
+    ],
+    "restricted_to": [
+     1,
+     10,
+     11,
+     12,
+     13,
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     20,
+     180
+    ],
+    "pair": [
+     1,
+     180
+    ],
+    "restricted_to": [
+     1,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     21,
+     181
+    ],
+    "pair": [
+     1,
+     181
+    ],
+    "restricted_to": [
+     1,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     23,
+     184
+    ],
+    "pair": [
+     1,
+     184
+    ],
+    "restricted_to": [
+     1,
+     12,
+     13,
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     24,
+     185
+    ],
+    "pair": [
+     1,
+     185
+    ],
+    "restricted_to": [
+     1,
+     12,
+     13,
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     25,
+     186
+    ],
+    "pair": [
+     1,
+     186
+    ],
+    "restricted_to": [
+     1,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     26,
+     188
+    ],
+    "pair": [
+     1,
+     188
+    ],
+    "restricted_to": [
+     1,
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     27,
+     189
+    ],
+    "pair": [
+     1,
+     189
+    ],
+    "restricted_to": [
+     1,
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     28,
+     190
+    ],
+    "pair": [
+     1,
+     190
+    ],
+    "restricted_to": [
+     1,
+     14,
+     15,
+     16,
+     17,
+     18,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     32,
+     49
+    ],
+    "pair": [
+     1,
+     32
+    ],
+    "restricted_to": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     32,
+     181
+    ],
+    "pair": [
+     1,
+     181
+    ],
+    "restricted_to": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     32,
+     186
+    ],
+    "pair": [
+     1,
+     186
+    ],
+    "restricted_to": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     32,
+     190
+    ],
+    "pair": [
+     1,
+     190
+    ],
+    "restricted_to": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     35,
+     49
+    ],
+    "pair": [
+     1,
+     35
+    ],
+    "restricted_to": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     35,
+     218
+    ],
+    "pair": [
+     1,
+     218
+    ],
+    "restricted_to": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     42,
+     46
+    ],
+    "pair": [
+     1,
+     42
+    ],
+    "restricted_to": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     25
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     42,
+     181
+    ],
+    "pair": [
+     1,
+     181
+    ],
+    "restricted_to": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     43,
+     47
+    ],
+    "pair": [
+     1,
+     43
+    ],
+    "restricted_to": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     25
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     43,
+     186
+    ],
+    "pair": [
+     1,
+     186
+    ],
+    "restricted_to": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     44,
+     79
+    ],
+    "pair": [
+     1,
+     44
+    ],
+    "restricted_to": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     25
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     44,
+     190
+    ],
+    "pair": [
+     1,
+     190
+    ],
+    "restricted_to": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     46,
+     181
+    ],
+    "pair": [
+     1,
+     181
+    ],
+    "restricted_to": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     25
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     47,
+     186
+    ],
+    "pair": [
+     1,
+     186
+    ],
+    "restricted_to": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     25
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     79,
+     190
+    ],
+    "pair": [
+     1,
+     190
+    ],
+    "restricted_to": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     25
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     79,
+     218
+    ],
+    "pair": [
+     1,
+     218
+    ],
+    "restricted_to": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     159,
+     174
+    ],
+    "pair": [
+     1,
+     174
+    ],
+    "restricted_to": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     174,
+     226
+    ],
+    "pair": [
+     1,
+     174
+    ],
+    "restricted_to": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     174,
+     175
+    ],
+    "pair": [
+     1,
+     175
+    ],
+    "restricted_to": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     175,
+     180
+    ],
+    "pair": [
+     1,
+     180
+    ],
+    "restricted_to": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     174,
+     179
+    ],
+    "pair": [
+     1,
+     179
+    ],
+    "restricted_to": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     179,
+     230
+    ],
+    "pair": [
+     1,
+     179
+    ],
+    "restricted_to": [
+     11,
+     12,
+     13,
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     179,
+     180
+    ],
+    "pair": [
+     1,
+     180
+    ],
+    "restricted_to": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     180,
+     181
+    ],
+    "pair": [
+     1,
+     180
+    ],
+    "restricted_to": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     180,
+     185
+    ],
+    "pair": [
+     1,
+     185
+    ],
+    "restricted_to": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     179,
+     184
+    ],
+    "pair": [
+     1,
+     184
+    ],
+    "restricted_to": [
+     12,
+     13,
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     184,
+     234
+    ],
+    "pair": [
+     1,
+     184
+    ],
+    "restricted_to": [
+     13,
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     184,
+     185
+    ],
+    "pair": [
+     1,
+     185
+    ],
+    "restricted_to": [
+     13,
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     185,
+     186
+    ],
+    "pair": [
+     1,
+     185
+    ],
+    "restricted_to": [
+     13,
+     14,
+     15,
+     16,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     185,
+     189
+    ],
+    "pair": [
+     1,
+     189
+    ],
+    "restricted_to": [
+     14,
+     15,
+     16,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     184,
+     188
+    ],
+    "pair": [
+     1,
+     188
+    ],
+    "restricted_to": [
+     14,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     188,
+     237
+    ],
+    "pair": [
+     1,
+     188
+    ],
+    "restricted_to": [
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     188,
+     189
+    ],
+    "pair": [
+     1,
+     189
+    ],
+    "restricted_to": [
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     189,
+     190
+    ],
+    "pair": [
+     1,
+     189
+    ],
+    "restricted_to": [
+     25,
+     26
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     189,
+     190
+    ],
+    "pair": [
+     1,
+     190
+    ],
+    "restricted_to": [
+     25
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     189,
+     218
+    ],
+    "pair": [
+     1,
+     218
+    ],
+    "restricted_to": [
+     19
+    ]
+   },
+   {
+    "triangle": [
+     1,
+     190,
+     218
+    ],
+    "pair": [
+     1,
+     218
+    ],
+    "restricted_to": []
+   }
+  ],
+  "chain_convention": "member indices = positions in the model family list; domain of s(i,j) (i<j) = {x : fam[i][x]=F, fam[j][x]=T}; s(j,i) = s(i,j)+M; triangle i<j<k valid iff the cyclic gaps of s(i,j), s(j,k), s(k,i) are all <= M; each step restricts the pair using the then-current domains; the last restricted pair is empty",
+  "TB_realisable": false
+ },
+ "seconds": 0.3,
+ "core": {
+  "chain_members": [
+   0,
+   1,
+   3,
+   8,
+   12,
+   19,
+   20,
+   21,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   32,
+   35,
+   42,
+   43,
+   44,
+   46,
+   47,
+   49,
+   79,
+   159,
+   162,
+   167,
+   174,
+   175,
+   179,
+   180,
+   181,
+   184,
+   185,
+   186,
+   188,
+   189,
+   190,
+   218,
+   226,
+   230,
+   234,
+   237
+  ],
+  "chain_subfamily_size": 42,
+  "chain_subfamily_gac_refuted": true,
+  "minimal_core_size": 18,
+  "minimal_core_member_indices": [
+   1,
+   26,
+   27,
+   28,
+   44,
+   79,
+   159,
+   174,
+   179,
+   184,
+   188,
+   189,
+   190,
+   218,
+   226,
+   230,
+   234,
+   237
+  ],
+  "minimal_core_gac_refuted": true,
+  "minimal_core_replay_ok": true,
+  "minimal_core_chain_steps": 24,
+  "inert_double_slots_stripped": 0,
+  "reduced_core_M": 21,
+  "reduced_core_m": 10,
+  "reduced_core": [
+   ".F.TTT.FFFFFFFFFFFFFF.T.FFF.TTTTTTTTTTTTTT",
+   ".FFFFFFFFFFFF.T.FFFFF.TTTTTTTTTTTT.F.TTTTT",
+   ".FFFFFFFFFFFF.TTT.FFF.TTTTTTTTTTTT.FFF.TTT",
+   ".FFFFFFFFFFFF.TTTTT.F.TTTTTTTTTTTT.FFFFF.T",
+   "F.T.FFFFFFFFF.TTTTTTTT.F.TTTTTTTTT.FFFFFFF",
+   "FFF.T.FFFFFFF.TTTTTTTTTT.F.TTTTTTT.FFFFFFF",
+   "T.F.TTTTTTTTTTTT.FFFFF.T.FFFFFFFFFFFF.TTTT",
+   "TT.FFFF.TTTTTTTT.FFFFFF.TTTT.FFFFFFFF.TTTT",
+   "TT.FFFFFF.TTTTTT.FFFFFF.TTTTTT.FFFFFF.TTTT",
+   "TT.FFFFFFFF.TTTT.FFFFFF.TTTTTTTT.FFFF.TTTT",
+   "TT.FFFFFFFFFF.TT.FFFFFF.TTTTTTTTTT.FF.TTTT",
+   "TT.FFFFFFFFFF.TTTT.FFFF.TTTTTTTTTT.FFFF.TT",
+   "TT.FFFFFFFFFF.TTTTTT.FF.TTTTTTTTTT.FFFFFF.",
+   "TTTT.FFFFFFFF.TTTTTT.FFFF.TTTTTTTT.FFFFFF.",
+   "TTTTTT.F.TTTTTTT.FFFFFFFFFF.T.FFFFFFF.TTTT",
+   "TTTTTT.FFF.TTTTT.FFFFFFFFFF.TTT.FFFFF.TTTT",
+   "TTTTTT.FFFFF.TTT.FFFFFFFFFF.TTTTT.FFF.TTTT",
+   "TTTTTT.FFFFFFF.T.FFFFFFFFFF.TTTTTTT.F.TTTT"
+  ],
+  "reduced_core_gac_refuted": true,
+  "reduced_core_replay_ok": true,
+  "reduced_core_contains_padded_A_image": false,
+  "note": "deletion-minimal w.r.t. GAC refutation (each member removal re-tested); reduced core = minimal core with common inert double slots removed (inverse of Lemma 2 padding), so it is non-realisable iff the minimal core is"
+ }
+}

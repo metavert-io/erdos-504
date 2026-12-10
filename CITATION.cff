@@ -1,20 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this proof or code, please cite it as below."
-title: "Thirty-three points in the plane span an angle of at least 9π/11: Erdős Problem #504 (Sendov's minimax angle) for 33 ≤ N ≤ 40 (proof, code and data)"
+message: "If you use this work or its code, please cite it as below."
+title: "Sendov's minimax-angle formula for 5 ≤ N ≤ 256 (Erdős Problem #504): second-band certificates, reductions, and where the general proof stops"
 type: software
 authors:
   - family-names: Radoff
     given-names: Jon
-version: 1.1.1
-date-released: 2026-12-01
+version: 1.0.0
+date-released: 2026-12-10
 license:
   - MIT
   - CC-BY-4.0
-doi: 10.5281/zenodo.24702170
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.24702171
-    description: "Version 1.0.0"
+repository-code: "https://github.com/metavert-io/erdos-504-sendov-256"
 keywords:
   - Erdős problems
   - Blumenthal's problem
@@ -24,10 +20,18 @@ keywords:
   - SAT
   - verified LRAT checking
 abstract: >-
-  An independent, computer-assisted proof that every set of 33 points in the plane contains three points forming
-  an angle of at least 9π/11, so that α(N) = 9π/11 for 33 ≤ N ≤ 40 in Blumenthal's minimax-angle problem (Erdős
-  Problem #504). The result was first proved, for every first band of Sendov's formula, by a Lean proof in
-  open-math-agents pull request #159027 (dynamicwebpaige, 2026-11-30). A written proof without SAT solving gives the bound 17π/21. The computation
-  reduces the question, through Noah Puckett's one-dimensional model, to 23 SAT instances; each is unsatisfiable,
-  with LRAT certificates checked by the verified checker cake_lpr, for CNFs produced by two separately written
-  encoders. Produced by an AI agent pipeline (Claude Code, with Codex and Gemini) under the direction of Jon Radoff.
+  A computer-assisted proof that Sendov's formula for Blumenthal's minimax angle α(N) (Erdős Problem #504) holds for
+  every N with 5 ≤ N ≤ 256, and, with a first-band theorem of dynamicwebpaige, for every N with 5 ≤ N ≤ 320. Our part
+  is the lower bound on the second band for n = 3, …, 8 (N = 6–8, 11–16, 21–32, 41–64, 81–128 and 161–256). It goes
+  through a finite statement D(m), proved for m = 2 by a short argument and for 3 ≤ m ≤ 7 by SAT certificates
+  accepted by the formally verified checker cake_lpr. For 3 ≤ m ≤ 6 the CNF files come from two independently written
+  encoders; for m = 7 the two large classes are
+  encoded by two separately written encoders, both included (the second written later, by a referee of the release
+  who had read the first), and the two small ones are also checked by exhaustive search. Of these ranges
+  only N = 161–166 was not covered by earlier public results, alone or combined; for 81 ≤ N ≤ 88 and 161 ≤ N ≤ 176
+  these are the first public proofs by SAT computation whose SAT steps are all checked by a verified proof checker.
+  The first band and the geometric step (dynamicwebpaige) and the upper bounds (graydeveloper01) are proofs by
+  others, merged in Lean in the open-math-agents repository. The release also maps where the general proof stops:
+  D(m) is open for m ≥ 8, and the reduction to it runs one way only. The written steps were checked by AI referees
+  only; nothing has been refereed by a human. Produced by an AI agent pipeline (Claude Code, with Codex and Gemini)
+  under the direction of Jon Radoff.

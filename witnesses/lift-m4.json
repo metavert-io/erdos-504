@@ -1,0 +1,14 @@
+{
+ "item": "R5",
+ "statement": "doubling lift: every TB-cyc family at level m has a lift to 2N points at level m + 1 at some gap",
+ "m": 4,
+ "words": [
+  ".F.TTTT.F.T.FFFF.T",
+  "F.T.F.TTTT.F.T.FFF",
+  "FFFF.T.F.TTTT.F.T.",
+  ".T.FFFF.T.F.TTTT.F",
+  "T.F.T.FFFF.T.F.TTT",
+  "TTTT.F.T.FFFF.T.F."
+ ],
+ "claim": "the six rotations of the first word by 3k positions; the family is TB-cyc and has no lift at any of the 9 gaps"
+}

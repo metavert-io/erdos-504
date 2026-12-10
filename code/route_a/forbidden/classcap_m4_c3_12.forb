@@ -1,0 +1,7 @@
+# m=4 class=3 k=12: forbidden sets (vertex indices into ../data/tri3_m4.vertices) used besides ../data/tri3_m4.forb3
+4 13 60 64 65
+7 22 26 55 57
+12 13 17 33 37
+20 22 28 44 48
+31 33 39 64 73
+42 44 51 55 70
