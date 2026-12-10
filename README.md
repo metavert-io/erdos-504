@@ -1,5 +1,7 @@
 # Sendov's minimax-angle formula for 5 ≤ N ≤ 256 (Erdős Problem #504)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702170.svg)](https://doi.org/10.5281/zenodo.24702170)
+
 **What this is.** How wide must the widest angle be among N points in the plane? Blumenthal asked this, and in 1995
 Bl. Sendov published a formula for every N ≥ 5. The lower-bound half of his proof, however, rests on a lemma whose
 printed proof covers only configurations of at most three clusters, as others pointed out before us. This repository
