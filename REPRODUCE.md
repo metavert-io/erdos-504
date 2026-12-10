@@ -37,14 +37,12 @@ ends with `REPRODUCTION OK`. A check that fails prints `FAIL: …` with the log 
 [lrat-trim](https://github.com/arminbiere/lrat-trim) 0.2.1-rc3 (commit 4231949);
 [cake_lpr](https://github.com/tanyongkiam/cake_lpr) (commit 033aad5); `xz` and `tar`. Optionally
 [python-sat](https://pypi.org/project/python-sat/) (`PYSAT_PY`, default `PY`), to regenerate route X's CNFs; without
-it they are checked as shipped, so route X's encoder is not rerun, and the script says so in its last line. `JOBS`
-sets the number
-of parallel processes (default 2). The largest `cake_lpr` check in `quick` needs about 12 GB of memory; the script
-starts `cake_lpr` with a 16 GB heap and retries with 32 and 48 GB if the heap runs out (route E's runner: 8 GB, then
-16 and 32 GB). Tested on macOS 27 (Apple silicon) with Python 3.12.16, numpy 2.5.5 and python-sat 1.9.dev25. With
-another python-sat version (a plain `pip install python-sat` gave 1.9.dev26 on 2026-12-08), route X's regenerated
-CNFs may number their auxiliary variables differently; the script then says so, also in its last line (see the
-notes).
+it they are checked as shipped, so route X's encoder is not rerun, and the script says so in its last line. `JOBS` sets
+the number of parallel processes (default 2). The largest `cake_lpr` check in `quick` needs about 12 GB of memory; the
+script starts `cake_lpr` with a 16 GB heap and retries with 32 and 48 GB if the heap runs out (route E's runner: 8 GB,
+then 16 and 32 GB). Tested on macOS 27 (Apple silicon) with Python 3.12.16, numpy 2.5.5 and python-sat 1.9.dev25. With
+another python-sat version (a plain `pip install python-sat` gave 1.9.dev26 on 2026-12-08), route X's regenerated CNFs
+may number their auxiliary variables differently; the script then says so, also in its last line (see the notes).
 
 **cake_lpr's verdict.** `cake_lpr` exits 0 even when it rejects a proof, so every check accepts only the exact output
 line `s VERIFIED UNSAT`. The scripts of routes D and E record `VERIFIED` only when that line appears.

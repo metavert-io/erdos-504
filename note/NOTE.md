@@ -520,15 +520,17 @@ As far as we know, from the public record as it stood on 2026-12-08:
 
 - **New:** the lower bound for 161 ≤ N ≤ 166, hence α(N) = 7π/8 there. No earlier public result covers these six
   values at any level of rigour, alone or combined with other public results (see the item on n = 8 below).
-- **New in rigour:** for 81 ≤ N ≤ 88 and 161 ≤ N ≤ 176 the proofs here are the first public proofs by SAT computation
-  whose SAT steps are all checked by a verified proof checker. Before this release the public evidence there was a SAT
-  and backtracking computation without published proof certificates (81–88; in its author's words, "none comes with
-  an LRAT or Lean proof"; for 85–88 also an exhaustive search by `Ezio99`, again without certificates, and an
-  unrefereed written bound, see n = 7 below), unrefereed written bounds, alone (169–176) or combined with such a
-  computation (167–168), or nothing (161–166). Where an unrefereed written bound, which uses no SAT computation, was
-  already public (85–88 and 169–176), this release adds a proof of another kind, not the first proof. Also, the
-  second bands of n = 7 (81–128) and n = 8 (161–256) are each proved here, as a whole, for the first time with every
-  SAT verdict checked by a verified proof checker.
+- **First by level of checking:** for 81 ≤ N ≤ 88 and 161 ≤ N ≤ 176, where no Lean proof was public, the proofs here are
+  the first public proofs by SAT computation whose SAT steps are all checked by a verified proof checker. Before this
+  release the public evidence there was a SAT and backtracking computation by Sean Hiseman, without published proof
+  certificates (81–88; in his words, "none comes with an LRAT or Lean proof"; for 85–88 also an exhaustive search by
+  `Ezio99`, again without certificates, and Hiseman's unrefereed written bound, see n = 7 below), his unrefereed written
+  bounds, alone (169–176) or combined with such a computation (167–168), or nothing (161–166). So outside 161–166 these
+  are not the first proofs: they re-prove, with every SAT step checked, what computations without certificates had shown
+  (81–88, and 167–168 with the written bounds), and where an unrefereed written bound, which uses no SAT computation,
+  was public (85–88 and 169–176), they add a proof of another kind. Also, the second bands of n = 7 (81–128) and n = 8
+  (161–256) are each proved here, as a whole, for the first time with every SAT verdict checked by a verified proof
+  checker.
 - **Not new:**
   - every first band: `dynamicwebpaige` (pull request #159027, opened 2026-11-30; its file merged through #174897 on
     2026-12-03);
@@ -575,10 +577,12 @@ As far as we know, from the public record as it stood on 2026-12-08:
   finished. The timestamp of 2026-12-08 holds only files changed since about 2026-12-03, and shows only that they
   existed by 2026-12-08. Among them are later copies of some of route D's records (its final summary, its written
   argument, the two referee reports kept with it, and part of its code and data) and the log of a re-audit
-  (2026-12-04) of route D's class-5 certificate manifest, which gives that manifest's SHA-256. None of our timestamps
-  holds route X's records (route X was certified on 2026-12-02) or route E's (route E was written and run in the
-  review of 2026-12-08, after the last timestamp). This is our own account of independent work, which a reader cannot
-  check without the manifests (§9). We claim no priority over any result that others published first.
+  (2026-12-04) of route D's class-5 certificate manifest, which gives that manifest's SHA-256. Route X's own records are
+  in none of our timestamps; its certificate (2026-12-02) is covered only through our status notes in the timestamps of
+  2026-12-03 and 2026-12-08, which record it with the first 16 hex digits of the SHA-256 of its CNF and of its trimmed
+  proof. Route E's records are in none of them (route E was written and run in the review of 2026-12-08, after the last
+  timestamp). This is our own account of independent work, which a reader cannot check without the manifests (§9). We
+  claim no priority over any result that others published first.
 
 ## 7. What we do not claim
 
@@ -613,9 +617,9 @@ from them over results that others published first.
 
 | commitment | root (SHA-256 of the manifest) | Bitcoin block-header attestations (heights) | what it covers, in general terms |
 |---|---|---|---|
-| 2026-12-01, submitted about 12:29 UTC (142 files) | `d9892ba9bb57317eaa91ce0dca842657f0c5d6b311009179f270896669ed5b6f` | 978338, 978339, 978363, 978371 | the reduction to D(m), the formalisation files of that date, route A's per-class certificate records (every class for 3 ≤ m ≤ 6; classes 1 and 7 for m = 7), route B's class-5 records for m = 7, and route B's class-3 records, the latter only through a hash prefix |
-| 2026-12-03, submitted about 03:51 UTC (1,520 files) | `69d1ba8947ab6ee114267447de78844e8f019359a040ec0f5cfab26eece35df7` | 978568, 978569, 978570, 978608 | the written work on the general case as of that date, with its referee reports, and our notes on Sendov's Lemma 4.1 |
-| 2026-12-08, submitted about 14:15 UTC (55,222 files) | `94e47443aded2bef030e1d93c480dd10c1ce24d758a90309823ccee102a84d1b` | 979294, 979295, 979304, 979320 | our work files changed since about 2026-12-03, as they stood then: the work on the general case (written arguments, referee reports, and computations with their code, logs and manifests), later copies of some of route D's records (§6), our status notes and the plan for this release; no CNF files or LRAT proofs |
+| 2026-12-01, submitted about 12:29 UTC (142 files) | `d9892ba9bb57317eaa91ce0dca842657f0c5d6b311009179f270896669ed5b6f` | 978338, 978339, 978363, 978371 | the reduction to D(m), the formalisation files of that date, route A's per-class certificate records (every class for 3 ≤ m ≤ 6; classes 1 and 7 for m = 7), route B's class-5 records for m = 7, route B's class-3 records only through a hash prefix, and a draft of route D's summary (§6) |
+| 2026-12-03, submitted about 03:51 UTC (1,520 files) | `69d1ba8947ab6ee114267447de78844e8f019359a040ec0f5cfab26eece35df7` | 978568, 978569, 978570, 978608 | the written work on the general case as of that date, with its referee reports, our status notes (§6), and our notes on Sendov's Lemma 4.1 |
+| 2026-12-08, submitted about 14:15 UTC (55,222 files) | `94e47443aded2bef030e1d93c480dd10c1ce24d758a90309823ccee102a84d1b` | 979294, 979295, 979304, 979320 | our text files of at most 2 MB, and manifests and SHA-256 lists of at most 50 MB, changed since about 2026-12-03 (some folders skipped), as they stood then: the work on the general case (written arguments, referee reports, and computations with their code, logs and manifests), later copies of some of route D's records (§6), our status notes and the plan for this release; no CNF files or LRAT proofs |
 
 ## 10. Credits
 
@@ -757,15 +761,16 @@ takes responsibility for it.
   checked on our side.
 
 Before release, this note, the code and the data were reviewed by AI referees in fresh sessions, in two rounds, each
-by Google Gemini and by a fresh Claude session, and the fixes made after the second round were checked again by
-both. Their findings were fixed or are stated in the text as limits of this release, except a few that we judged
-mistaken. The changes made after that last check (most of them asked for by it), and the text on the third timestamp
-(§6, §9), were not reviewed again. The first round's Claude referee also wrote its own encoder for the m = 7 cubes,
-which is included as route E. No human refereed the work. §5 says exactly what was checked and how: a verified
-checker for the SAT proofs, separately written second encoders for every m from 3 to 7 (at m = 7 for classes 3 and
-5, written after the first by a referee who had read it; classes 1 and 7 there are checked by exhaustive searches
-instead), and AI referees for the written steps. Errors are ours; please report them by opening an issue in this
-repository.
+by Google Gemini and by a fresh Claude session. The fixes made after the second round were checked again by both; the
+changes made after that check (most of them asked for by it), among them the text on the third timestamp (§6, §9), were
+checked once more by Google Gemini and by a fresh Claude session. Their findings were fixed or are stated in the text as
+limits of this release, except a few that we judged mistaken and a few minor ones in the reproduction script, left for a
+later version. The few edits made after that last check, most of them asked for by it, were not reviewed again. The
+first round's Claude referee also wrote its own encoder for the m = 7 cubes, which is included as route E. No human
+refereed the work. §5 says exactly what was checked and how: a verified checker for the SAT proofs, separately written
+second encoders for every m from 3 to 7 (at m = 7 for classes 3 and 5, written after the first by a referee who had read
+it; classes 1 and 7 there are checked by exhaustive searches instead), and AI referees for the written steps. Errors are
+ours; please report them by opening an issue in this repository.
 
 ## 12. How to cite
 

@@ -11,7 +11,7 @@ is 321; D(8) would settle it.
 
 **What is in this chapter.**
 - Three barriers (section 3): a result that no floor lemma is easier than D(m) (Barrier A, where its condition holds),
-  a result that rules out averaging over cuts (Barrier B), and an observation (Barrier C).
+  a result that averaging over cuts cannot force a floor (Barrier B), and an observation (Barrier C).
 - Five refuted statements (section 4), each with its smallest known witness as data in [`witnesses/`](witnesses/)
   and a short checker in [`checkers/`](checkers/) that tests the witness against the definitions of section 1.
 - The two global approaches we closed (section 5): dual certificates, and an induction on m by doubling.
@@ -429,12 +429,12 @@ A proof may also use the cap-side input of the reduction in section 3.1 where it
 through m = 7; open for m ≥ 8, where it is one of the two inputs).
 
 It has to get past Barrier A (no floor lemma easier than D(m), wherever the one-coordinate condition holds), Barrier B
-(no averaging over cuts), the refuted size-free lemmas R1 to R3, R4's lesson that support triangle by triangle is not
-enough, and R5: small families already block doubling upward. Barrier C, an observation rather than a theorem,
-suggests that it will not come from a finite catalogue of local patterns. Two directions we noted, neither with
-evidence that it is easier than D(m): proving that every maximum family splits (by an insertion argument, also
-suggested by Qualia), and classifying the extremal families (they look self-similar: every stored maximum family at
-m = 4 to 7 splits into two maximum families one level down).
+(averaging over cuts cannot force a floor), the refuted size-free lemmas R1 to R3, R4's lesson that support triangle by
+triangle is not enough, and R5: small families already block doubling upward. Barrier C, an observation rather than a
+theorem, suggests that it will not come from a finite catalogue of local patterns. Two directions we noted, neither with
+evidence that it is easier than D(m): proving that every maximum family splits (by an insertion argument, also suggested
+by Qualia), and classifying the extremal families (they look self-similar: every stored maximum family at m = 4 to 7
+splits into two maximum families one level down).
 
 The next finite case is D(8): no TB-cyc family of 321 words at m = 8 (10a = 320) would give Sendov's formula for
 321 ≤ N ≤ 512. Our records have the class-3 cap at m = 8 and part of the class-5 cap; D(8) is not proved.

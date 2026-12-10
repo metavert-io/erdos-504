@@ -51,14 +51,16 @@ As far as we know, from the public record as it stood on 2026-12-08:
   2026-12-06 that bounds class 3 at n = 8 by 85, and written bounds of 2026-12-07 for each class) give this when they
   are combined with `dynamicwebpaige`'s merged geometric step, although nobody had written the combination down. His
   written bounds alone give N ≥ 169.
-- **First by level of checking:** for 81 ≤ N ≤ 88 and 161 ≤ N ≤ 176 the proofs here are the first public proofs by
-  SAT computation whose SAT steps are all checked by a verified proof checker. Before this release the public evidence
-  there was a SAT and backtracking computation (81–88; in its author's words, "none comes with an LRAT or Lean proof";
-  for 85–88 also an exhaustive search by `Ezio99`, again without certificates, and an unrefereed written bound),
-  unrefereed written bounds, alone (169–176) or combined with such a computation (167–168), or nothing (161–166).
-  Where an unrefereed written bound, which uses no SAT computation, was already public (85–88 and 169–176), this
-  release adds a proof of another kind, not the first proof. This is also the first single proof of each whole second
-  band, 81 ≤ N ≤ 128 and 161 ≤ N ≤ 256, in which every SAT verdict is checked by a verified proof checker.
+- **First by level of checking:** for 81 ≤ N ≤ 88 and 161 ≤ N ≤ 176, where no Lean proof was public, the proofs here are
+  the first public proofs by SAT computation whose SAT steps are all checked by a verified proof checker. Before this
+  release the public evidence there was a SAT and backtracking computation by Sean Hiseman (81–88; in his words, "none
+  comes with an LRAT or Lean proof"; for 85–88 also an exhaustive search by `Ezio99`, again without certificates, and
+  Hiseman's unrefereed written bound), his unrefereed written bounds, alone (169–176) or combined with such a
+  computation (167–168), or nothing (161–166). So outside 161–166 these are not the first proofs: they re-prove, with
+  every SAT step checked, what computations without certificates had shown (81–88, and 167–168 with the written bounds),
+  and where an unrefereed written bound, which uses no SAT computation, was public (85–88 and 169–176), they add a proof
+  of another kind. This is also the first single proof of each whole second band, 81 ≤ N ≤ 128 and 161 ≤ N ≤ 256, in
+  which every SAT verdict is checked by a verified proof checker.
 - **Not new:** the rest of the theorem was proved first by others, or followed from their published results: every
   first band, by `dynamicwebpaige`; the upper bounds, which are Szekeres's and Sendov's (in Lean by `graydeveloper01`);
   the second bands up to N = 64, by several authors; 81–128, first in full by Sean Hiseman (2026-12-06), whose README
@@ -88,10 +90,11 @@ We claim no priority over anything published before this release. Details: note 
 - The written steps (from the geometry to the finite statement, and from the certificates back to it) were checked by
   AI referees only: earlier write-ups by referees from OpenAI Codex and Google Gemini, except where note §5 says
   otherwise, and the text published here, before release, in two rounds, each by Google Gemini and a fresh Claude
-  session, with the fixes made after the second round checked again by both. The changes made after that last check
-  (most of them asked for by it), and the text on the third timestamp, were not reviewed again. The referee reports
-  are not published, so this is our account, not evidence you can check; the written steps are short and given in
-  full in the note. No human has refereed any of this.
+  session. The fixes made after the second round were checked again by both; the changes made after that check (most of
+  them asked for by it), among them the text on the third timestamp, were checked once more by Google Gemini and a fresh
+  Claude session. The few edits made after that last check, most of them asked for by it, were not reviewed again. The
+  referee reports are not published, so this is our account, not evidence you can check; the written steps are short and
+  given in full in the note. No human has refereed any of this.
 - The geometric step, the first band and the upper bounds are by others, machine-checked in Lean and merged in a public
   repository.
 - Nothing in this release is formalised in a proof assistant.
