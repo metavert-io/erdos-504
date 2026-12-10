@@ -10,7 +10,8 @@
 #   ./reproduce.sh audit WORKDIR [WORKDIR ...]   check that the m = 7 runs of these work folders together cover
 #                                                every cube and every forbidden set exactly once, all verified
 #   M7_ROUTES='D E' (default), 'D' or 'E': the routes whose m = 7 runs full, cubes and audit cover (quick runs both)
-#   In full, cubes and audit modes no work folder's full path may contain a space or one of the characters * ? [
+#   In full, cubes and audit modes no work folder's full path (for a relative path, the current folder's path too) may
+#   contain a space or one of the characters * ? [
 #
 # quick (about fifteen minutes on one core; less with JOBS > 1):
 #   1. the maximal valid sets for m = 2..7, two ways (route A's C program over all 2^L subsets; route C's numpy and
@@ -47,8 +48,9 @@
 # (it exits 0 when it rejects a proof). Ends with "REPRODUCTION OK" only if every check passed; a failed check prints
 # FAIL and the script exits 1.
 set -uo pipefail
+unset CDPATH   # so that cd resolves a relative path from the current folder, and prints nothing
 MODE=${1:-quick}
-usage() { sed -n '6,13p' "$0" >&2; exit 2; }
+usage() { sed -n '6,14p' "$0" >&2; exit 2; }
 case $MODE in quick|full|cubes|audit) ;; *) usage ;; esac
 HERE=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-python3}; PYSAT_PY=${PYSAT_PY:-$PY}; CC=${CC:-cc}; JOBS=${JOBS:-2}; SHARD=${SHARD:-1/1}
@@ -79,6 +81,7 @@ CERT7=$HERE/certificates/m7
 case $SHARD in */*) SI_I=${SHARD%/*}; SI_K=${SHARD#*/} ;; *) echo "SHARD must look like i/k" >&2; exit 2 ;; esac
 case "$SI_I$SI_K" in *[!0-9]*|'') echo "SHARD must look like i/k" >&2; exit 2 ;; esac
 if [ "$SI_K" -lt 1 ] || [ "$SI_I" -lt 1 ] || [ "$SI_I" -gt "$SI_K" ]; then echo "SHARD i/k needs 1 <= i <= k" >&2; exit 2; fi
+SI_I=$((10#$SI_I)); SI_K=$((10#$SI_K))   # as decimal numbers, so that the tests below read 01/k as shard 1
 
 # full, cubes and audit hand the work folders' files to commands as unquoted lists (audit() below), which a space or
 # one of * ? [ in a path would split or expand. badpath sets WPATH to the full path of work folder $1 (a relative path
@@ -152,17 +155,19 @@ if [ "$MODE" = audit ]; then
 fi
 
 # ------------------------------------------------------------------------------------------------ set up
-[ "$MODE" = cubes ] && [ $# -lt 2 ] && { echo "cubes mode needs a WORKDIR" >&2; exit 2; }
+# an empty WORKDIR ("") counts as none given
+[ "$MODE" = cubes ] && [ -z "${2:-}" ] && { echo "cubes mode needs a WORKDIR" >&2; exit 2; }
 case $MODE in full|cubes)   # their work folders are audited: check the full path (badpath) before creating anything
   badpath "${2:-${TMPDIR:-/tmp}}" && refuse_path "$MODE mode" ;;
 esac
-if [ $# -ge 2 ]; then
+if [ -n "${2:-}" ]; then
   WORK=$2
   if [ -e "$WORK" ] && [ -n "$(ls -A "$WORK" 2>/dev/null)" ]; then echo "WORKDIR $WORK exists and is not empty" >&2; exit 2; fi
   mkdir -p "$WORK" || exit 2
   WORK=$(cd "$WORK" && pwd)
 else
   WORK=$(mktemp -d "${TMPDIR:-/tmp}/e504-sendov256.XXXXXX") || exit 2
+  WORK=$(cd "$WORK" && pwd)
 fi
 case $MODE in full|cubes)   # the same check on the work folder as the shell resolved it
   badpath "$WORK" && refuse_path "$MODE mode" ;;
@@ -376,6 +381,8 @@ cmp -s "$WORK/route_a/m6_c3_ge51.forb" "$C/route_c/m6/inputs/m6_c3_ge51.forb" \
   && say "  route C's m = 6 inputs are route A's regenerated lists, byte for byte" || bad "route C's m = 6 inputs differ from route A's lists"
 # route X (needs python-sat for its encoders): the clause order follows Python set iteration, so compare as multisets
 X_DONE=0; X_NOTE=""
+# the eight families feed route X's encoder and the refutations of step 3: checked with or without python-sat
+expect_or_bad "$C/route_x/eight_families_m6.json" route_x/eight_families_m6.json
 if [ $HAVE_PYSAT = 1 ]; then
   echo '[]' > "$WORK/route_x/no_families.json"
   ok=1
@@ -392,7 +399,6 @@ if [ $HAVE_PYSAT = 1 ]; then
          say "        see REPRODUCE.md); the shipped CNF, with its listed SHA-256, is the one checked below"
          X_NOTE=" (route X: under python-sat $PYSAT_VER the regenerated CNFs did not match the shipped ones, so this run does not show that the encoder writes the certified CNF; tested version 1.9.dev25)"; fi
   done
-  expect_or_bad "$C/route_x/eight_families_m6.json" route_x/eight_families_m6.json
   say "  route X, regenerated: $n/3 CNFs have exactly the shipped clauses (as multisets)"
   X_DONE=1
 else
