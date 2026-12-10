@@ -1,0 +1,10 @@
+{
+ "item": "R1",
+ "statement": "size-free clean-domino lemma: every TB-cyc family has some realisation with a both-clean domino",
+ "m": 4,
+ "families": [
+  [".F.TTTT.F.T.FFFF.T",".TTT.FF.T.FFF.TT.F","FFFF.T.F.TTTT.F.T.","T.F.T.FFFF.T.F.TTT","T.FF.TT.FF.TT.FF.T","TTT.F.TT.FFF.T.FF.","TTTT.FFFFFFFF.TTTT","TTTTTT.FFFFFFFF.TT","TTTTTTTT.FFFFFFFF."],
+  [".F.T.FFFF.T.F.TTTT",".T.FFFF.T.F.TTTT.F","F.TT.FF.TT.FF.TT.F","F.TTTT.F.T.FFFF.T.","FFF.T.F.TTTT.F.T.F","FFFFFF.TTTTTTTT.FF","FFFFFFFF.TTTTTTTT.","T.FFF.T.FF.TTT.F.T","TT.FFFFFFFF.TTTTTT"]
+ ],
+ "claim": "each family is TB-cyc, and in every one of its realisations no domino is both-clean"
+}
